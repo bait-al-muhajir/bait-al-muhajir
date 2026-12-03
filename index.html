@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bait Al Muhajir · Mandi &amp; Grill · Al Majaz 1 Sharjah</title>
+<link rel="preload" as="image" href="photos/hero.jpg">
+<link rel="preconnect" href="https://qtbienwagrmlnmatlzyf.supabase.co" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bait Al Muhajir Restaurant">
+<meta property="og:title" content="Bait Al Muhajir Restaurant – Order online">
+<meta property="og:description" content="Mandi, Madbhi &amp; grills · Delivery and pickup · Al Majaz 1, Sharjah">
+<meta property="og:url" content="https://bait-al-muhajir.pages.dev/">
+<meta property="og:image" content="https://bait-al-muhajir.pages.dev/og-image.jpg">
+<meta property="og:image:secure_url" content="https://bait-al-muhajir.pages.dev/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bait Al Muhajir – order Mandi online">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js" defer></script>
+<meta name="description" content="Mandi, Madbhi, Madfoon, charcoal grills, shawarma, kunafa and fresh juices. Order online for delivery or pickup. Saed Muheir Building, near NMC, Al Majaz 1, Sharjah.">
+<meta name="theme-color" content="#16110e">
+<style>
+:root{
+  --bg:#16110e;--bg2:#211915;--card:#2a201b;--line:#3a2d26;
+  --ink:#fbf3ea;--mute:#bfae9f;--ember:#e2302a;--ember2:#ff6a3d;--saffron:#f5b544;--ok:#25d366;
+  --r:18px;--shadow:0 10px 30px rgba(0,0,0,.35);
+  --ar:"Noto Kufi Arabic","Geeza Pro","Segoe UI","Tahoma",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,a,.chip,.card,.add,.step button{touch-action:manipulation}
+html{touch-action:manipulation}
+html{scroll-behavior:smooth;scroll-padding-top:120px;overflow-anchor:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+.ar{font-family:var(--ar);direction:rtl}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.mosaic{position:absolute;inset:-10%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;transform:rotate(-8deg) scale(1.15);z-index:-2;opacity:.75}
+.mosaic div{aspect-ratio:1.3;background-size:cover;background-position:center;border-radius:14px;animation:drift 26s linear infinite alternate}
+.mosaic div:nth-child(2n){animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
+.herobg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center 30%;animation:kb 30s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.18) translateY(-2%)}}
+.logo{width:110px;height:110px;border-radius:24px;background:#fff;padding:14px;object-fit:contain;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 0%,rgba(22,17,14,.15),rgba(22,17,14,.7) 50%,var(--bg) 88%)}
+.hero-in{padding:28px 22px calc(36px + env(safe-area-inset-bottom));width:100%;max-width:980px;margin:0 auto}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(226,48,42,.16);border:1px solid rgba(226,48,42,.5);color:#ffd6cf;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(37,211,102,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.hero h1{margin:16px 0 4px;font-size:clamp(40px,11vw,84px);line-height:.95;letter-spacing:-.02em;font-weight:900}
+.hero h1 span{background:linear-gradient(90deg,var(--ember2),var(--saffron));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .arname{font-size:clamp(22px,6vw,36px);color:var(--saffron);margin:4px 0 6px;font-weight:700}
+.hero p{color:var(--mute);max-width:520px;margin:6px 0 22px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:700;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:linear-gradient(135deg,var(--ember),var(--ember2));box-shadow:0 8px 24px rgba(226,48,42,.4)}
+.btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.stats{display:flex;gap:22px;margin-top:26px;color:var(--mute);font-size:13px}
+.stats b{display:block;color:var(--ink);font-size:20px}
+
+/* ---------- NAV ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(22,17,14,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:10px;margin:10px 16px 6px;padding:10px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-width:948px}
+@media(min-width:980px){.search{margin:10px auto 6px}}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:6px 16px 12px;scrollbar-width:none;max-width:980px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 14px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap;transition:.2s}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ---------- MENU ---------- */
+main{max-width:980px;margin:0 auto;padding:8px 16px 140px}
+.sec{padding-top:26px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 14px}
+.sec-h h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.sec-h .ar{color:var(--saffron);font-size:18px;white-space:nowrap}
+@media(max-width:480px){.sec-h{flex-wrap:wrap;row-gap:2px}.sec-h h2{font-size:21px}.sec-h .ar{font-size:16px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s,border-color .2s}
+.card.in{opacity:1;transform:none}
+.card.has{border-color:rgba(245,181,68,.6)}
+.ph{position:relative;aspect-ratio:16/9;background:#3a2b22;overflow:hidden;cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s;filter:saturate(1.15) contrast(1.05)}
+.card:hover .ph img{transform:scale(1.06)}
+.card.nophoto{min-height:0}.card.nophoto .body{padding-top:14px}
+.ph .emo{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;background:radial-gradient(circle at 50% 40%,#4a3528,#2a1d16)}
+.tag{position:absolute;top:10px;left:10px;background:var(--saffron);color:#2a1a00;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nm{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.nm h3{margin:0;font-size:17px;line-height:1.25}
+.nm .ar{color:var(--mute);font-size:14px;text-align:right}
+.desc{color:var(--mute);font-size:13.5px;margin:0}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.opt{padding:6px 11px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600;background:var(--bg2)}
+.opt.on{border-color:var(--saffron);color:var(--saffron);background:rgba(245,181,68,.1)}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
+.price{font-weight:800;font-size:20px}
+.price small{font-size:12px;color:var(--mute);font-weight:600;margin-left:3px}
+.add{background:var(--ember);padding:9px 16px;border-radius:12px;font-weight:800;box-shadow:0 6px 16px rgba(226,48,42,.35);transition:transform .15s}
+.add:active{transform:scale(.92)}
+.step{display:flex;align-items:center;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.step button{width:34px;height:34px;border-radius:9px;font-size:20px;font-weight:700;background:rgba(255,255,255,.06)}
+.step span{min-width:26px;text-align:center;font-weight:800}
+.compact .ph{aspect-ratio:auto;height:92px}
+.compact .ph{height:110px}
+.card.lo{flex-direction:row}
+.card.lo .ph{flex:none;width:112px;height:84px;aspect-ratio:auto;margin:12px 0 12px 12px;border-radius:12px}
+.card.lo .tag{font-size:10px;padding:2px 7px;top:auto;bottom:5px;left:5px}
+.card.lo .nm{flex-direction:column;gap:0}.card.lo .nm .ar{text-align:left;font-size:13px}.card.lo .desc{font-size:12.5px}
+@media(min-width:600px){.card.lo{flex-direction:column}.card.lo .ph{width:auto;height:auto;aspect-ratio:16/9;margin:0;border-radius:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#4a382c,#241a14)}.card.lo .ph img{width:auto;height:84%;max-width:84%;object-fit:contain;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}.card.lo .tag{font-size:12px;padding:4px 10px;top:10px;bottom:auto;left:10px}.card.lo .nm{flex-direction:row;gap:8px}.card.lo .nm .ar{text-align:right;font-size:14px}.card.lo .desc{font-size:13.5px}}
+.compact .ph .emo{font-size:44px}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.empty{color:var(--mute);text-align:center;padding:40px 0;display:none}
+
+/* ---------- INFO ---------- */
+.info{max-width:980px;margin:0 auto;padding:10px 16px 40px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.box h3{margin:0 0 10px}
+.box p{margin:6px 0;color:var(--mute)}
+.lnk{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--card);text-decoration:none;margin-top:8px;font-weight:600}
+.apps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.apps span{padding:8px 12px;border-radius:10px;font-weight:800;font-size:14px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 16px 130px}
+
+/* ---------- CART ---------- */
+.cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:18px;background:linear-gradient(135deg,var(--ember),var(--ember2));box-shadow:0 14px 34px rgba(226,48,42,.5);font-weight:800;transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.cartbar.show{transform:none}
+.cartbar .cnt{background:rgba(0,0,0,.22);border-radius:10px;padding:3px 10px;margin-right:8px}
+.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.05)}}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;opacity:0;pointer-events:none;transition:.3s}
+.veil.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:620px;margin:0 auto;max-height:90svh;display:flex;flex-direction:column;background:var(--bg2);border-radius:24px 24px 0 0;border:1px solid var(--line);transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.sheet.show{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:10px auto 4px}
+.sh-h{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 10px}
+.sh-h h3{margin:0;font-size:20px}
+.x{width:36px;height:36px;border-radius:50%;background:var(--card);font-size:18px}
+.sh-b{overflow:auto;padding:0 18px 10px}
+.ci{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci .t{width:52px;height:52px;border-radius:12px;overflow:hidden;flex:none;background:#3a2b22;display:grid;place-items:center;font-size:26px}
+.ci .t img{width:100%;height:100%;object-fit:cover}
+.ci .m{flex:1;min-width:0}
+.ci .m b{display:block;font-size:15px}
+.ci .m small{color:var(--mute)}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;margin:14px 0 10px}
+.seg button{flex:1;min-width:0;padding:10px 4px;border-radius:9px;font-weight:700;color:var(--mute);white-space:nowrap;font-size:clamp(13px,3.8vw,15px)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.fld{width:100%;margin:6px 0;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;outline:0}
+.fld:focus{border-color:var(--saffron)}
+textarea.fld{resize:vertical;min-height:60px;font-family:inherit}
+.lbl{font-size:13px;color:var(--mute);margin-top:10px;display:block}
+.sum{display:flex;justify-content:space-between;padding:8px 0;color:var(--mute)}
+.sum.tot{color:var(--ink);font-weight:900;font-size:20px;border-top:1px dashed var(--line);margin-top:4px;padding-top:12px}
+.sh-f{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.wa{width:100%;background:var(--ok);color:#06210f;padding:16px;border-radius:14px;font-weight:900;font-size:17px;display:flex;justify-content:center;gap:10px;align-items:center}
+.wa:disabled{opacity:.5}
+.note{font-size:12px;color:var(--mute);text-align:center;margin-top:8px}
+.locbtn{width:100%;margin-top:8px;padding:14px;border-radius:12px;border:2px dashed var(--saffron);color:var(--saffron);font-weight:800;font-size:16px;background:rgba(245,181,68,.08)}
+.locbtn small{display:block;font-weight:600;color:var(--mute);font-size:12px}
+.locbtn.done{border-style:solid;border-color:var(--ok);color:var(--ok);background:rgba(37,211,102,.08)}
+.card.off .ph,.card.off .nm,.card.off .desc,.card.off .price{opacity:.5}.card.off .ctl::after{content:"Sold out";font-weight:800;color:var(--ember2)}.card.off .add,.card.off .step{display:none}
+.done{text-align:center;padding:10px 0 4px}.done .big{font-size:54px}.done h3{margin:6px 0;font-size:22px}.done p{color:var(--mute);margin:6px 0}
+.locok{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.9);display:none;place-items:center;padding:20px}
+.lb.show{display:grid}
+.lb img{max-width:min(420px,100%);max-height:70vh;border-radius:16px;image-rendering:auto}
+.lb p{text-align:center;margin-top:12px;font-weight:700}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-160%);visibility:hidden;max-width:min(92vw,460px);text-align:center;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:120;transition:transform .3s,visibility 0s .3s;font-size:14px;line-height:1.35}
+.toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .3s,visibility 0s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+
+/* order tracking */
+#trkBar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:60;width:min(520px,calc(100vw - 20px));display:none;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--saffron);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow);color:var(--ink);text-align:left}
+#trkBar.show{display:flex}
+#trkBar .ic{font-size:24px;flex:none}
+#trkBar .tx{flex:1;min-width:0}
+#trkBar .tx b{display:block;font-size:15px}
+#trkBar .tx span{color:var(--mute);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trkBar .go{flex:none;background:var(--saffron);color:#2a1a00;font-weight:800;border-radius:10px;padding:8px 12px}
+#trkBar .x{flex:none;color:var(--mute);font-size:18px;padding:4px 6px}
+#trk{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+#trk.show{display:flex}
+#trk .box{background:var(--bg2);width:min(560px,100vw);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 22px;color:var(--ink)}
+@media(min-width:700px){#trk{align-items:center}#trk .box{border-radius:22px}}
+#trk .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#trk .hd h3{margin:0;font-size:20px}
+#trk .hd button{width:36px;height:36px;border-radius:50%;background:var(--card);color:var(--ink);font-size:18px}
+#trk .now{margin:14px 0 6px;padding:14px;border-radius:16px;background:var(--card);display:flex;gap:12px;align-items:center}
+#trk .now .ic{font-size:38px}
+#trk .now b{font-size:18px;display:block}
+#trk .now span{color:var(--mute);font-size:14px}
+#trk .steps{list-style:none;margin:12px 0;padding:0}
+#trk .steps li{display:flex;gap:12px;align-items:flex-start;padding:6px 0;color:var(--mute);position:relative}
+#trk .steps li .d{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;background:var(--bg2);z-index:1}
+#trk .steps li:not(:last-child)::after{content:"";position:absolute;left:12px;top:32px;bottom:-6px;width:2px;background:var(--line)}
+#trk .steps li.ok{color:var(--ink)}
+#trk .steps li.ok .d{background:var(--ok);border-color:var(--ok);color:#06210f}
+#trk .steps li.ok:not(:last-child)::after{background:var(--ok)}
+#trk .steps li.cur .d{border-color:var(--saffron);box-shadow:0 0 0 4px rgba(245,181,68,.25)}
+#trk .steps li.cur{color:var(--ink);font-weight:800}
+#trk .steps small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+#trk .bad{background:rgba(226,48,42,.12);border:1px solid var(--ember);color:#ffd2cc}
+#trk .its{font-size:14px;color:var(--mute);margin:10px 0 0;padding:12px;border-radius:12px;background:var(--card)}
+#trk .its div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+#trk .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#trk .acts a,#trk .acts button{flex:1 1 140px;text-align:center;justify-content:center;padding:12px;border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;display:flex;gap:8px;align-items:center}
+#trk .upd{color:var(--mute);font-size:12px;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+  <div class="hero-in">
+    <img class="logo" id="logo" alt="Bait Al Muhajir logo"><br>
+    <span class="badge"><i class="dot"></i> Order online · Al Majaz 1, Sharjah</span>
+    <h1>Mandi <span>&amp;</span> Grill</h1>
+    <div class="arname ar">مطعم بيت المهاجر للمندي</div>
+    <p>Bait Al Muhajir: slow-cooked mandi, stone-grilled madbhi, charcoal grills, shawarma, warm kunafa and fresh juices.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#menu">🍽️ Browse menu</a>
+      <a class="btn btn-ghost" href="tel:+971566322986">📞 Call</a>
+      <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bait+Al+Muhajir+Mandi+Restaurant+Al+Majaz+1+Sharjah">📍 Directions</a>
+    </div>
+    <div class="stats"><div><b id="stItems">60+</b>dishes</div><div><b>From 3</b>AED</div><div><b>Online</b>ordering</div></div>
+  </div>
+</header>
+
+<div class="topbar" id="menu">
+  <label class="search">🔍<input id="q" type="search" placeholder="Search dishes… / ابحث" autocomplete="off"></label>
+  <nav class="chips" id="chips"></nav>
+</div>
+
+<main id="list"></main>
+<p class="empty" id="empty">No dishes match your search.</p>
+
+<section class="info">
+  <div class="box">
+    <h3>📍 Visit us</h3>
+    <p>Saed Muheir Building, near NMC<br>Al Majaz 1, Sharjah</p>
+    <p class="ar">بناية سعيد مهير، بالقرب من مستشفى إن إم سي، المجاز ١، الشارقة</p>
+    <a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bait+Al+Muhajir+Mandi+Restaurant+Al+Majaz+1+Sharjah">🗺️ Open in Google Maps</a>
+  </div>
+  <div class="box">
+    <h3>📞 Order &amp; contact</h3>
+    <a class="lnk" href="https://wa.me/971566322986">💬 WhatsApp 056 632 2986</a>
+    <a class="lnk" href="https://wa.me/971542253747">💬 WhatsApp 054 225 3747</a>
+    <a class="lnk" href="tel:+971566322986">📞 Call 056 632 2986</a>
+  </div>
+  <div class="box">
+    <h3>🛵 Also on delivery apps</h3>
+    <p>Find us on your favourite app:</p>
+    <div class="apps">
+      <span style="background:#ff5a00">talabat</span>
+      <span style="background:#feee00;color:#222">noon</span>
+      <span style="background:#7b2cbf">smiles</span>
+      <span style="background:#00b140">Careem</span>
+    </div>
+    <p style="margin-top:12px">💳 Visa &amp; Mastercard accepted</p>
+  </div>
+</section>
+<footer>© Bait Al Muhajir Mandi Restaurant L.L.C SP · Prices in AED</footer>
+
+<button class="cartbar" id="cartbar"><span><span class="cnt" id="cnt">0</span>View order</span><span id="cartTot">AED 0</span></button>
+<div class="veil" id="veil"></div>
+<aside class="sheet" id="sheet" aria-label="Your order">
+  <div class="grab"></div>
+  <div class="sh-h"><h3>Your order</h3><button class="x" id="close" aria-label="Close">✕</button></div>
+  <div class="sh-b">
+    <div id="cartList"></div>
+    <div class="seg" id="mode"><button data-m="Delivery" class="on">🛵 Delivery</button><button data-m="Pickup">🥡 Pickup</button><button data-m="Dine-in">🍽️ Dine-in</button></div>
+    <label class="lbl">Your name</label><input class="fld" id="fName" placeholder="Name" autocomplete="name">
+    <label class="lbl">Phone <small style="font-weight:400;opacity:.7">10 digits, starts with 0</small></label><input class="fld" id="fPhone" placeholder="05XXXXXXXX" inputmode="numeric" maxlength="10" pattern="0[0-9]{9}" autocomplete="tel">
+    <div id="addrWrap"><label class="lbl">Delivery address</label><textarea class="fld" id="fAddr" placeholder="Building, flat no., area / landmark"></textarea>
+      <button type="button" class="locbtn" id="locBtn">📍 Share my location <small>(helps the driver find you)</small></button>
+      <div class="locok" id="locOk"></div></div>
+    <div id="tableWrap" style="display:none"><label class="lbl">Table number</label><input class="fld" id="fTable" inputmode="numeric" maxlength="3" placeholder="The number on your table"></div>
+    <p class="locok" style="margin-top:10px" id="payLine">💵 Payment: cash on delivery</p>
+    <label class="lbl">Notes (optional)</label><textarea class="fld" id="fNote" placeholder="Less spicy, extra sauce…"></textarea>
+    <div class="sum tot"><span>Total</span><span id="sumTot">AED 0</span></div>
+  </div>
+  <div class="sh-f">
+    <button class="wa" id="send">✅ Send order</button>
+    <div class="note">Your order goes straight to the restaurant kitchen.</div>
+  </div>
+</aside>
+<div class="lb" id="lb"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const MENU = [{"id": "mandi", "en": "Mandi & Madbhi", "ar": "مندي ومظبي", "icon": "🍗", "items": [{"hd": true, "id": "mandi0", "en": "Chicken Mandi", "ar": "مندي دجاج", "opts": [["", 23]], "img": "chicken-mandi", "emoji": null, "desc": "Slow-cooked chicken on fragrant mandi rice", "tag": ""}, {"hd": true, "id": "mandi1", "en": "Chicken Madbhi (Al Faham Mandi)", "ar": "مظبي دجاج", "opts": [["", 25]], "img": "chicken-madbhi", "emoji": null, "desc": "Chicken grilled on hot stones, served with rice", "tag": ""}, {"hd": true, "id": "mandi2", "en": "Chicken Madfoon", "ar": "مدفون دجاج", "opts": [["", 24]], "img": "chicken-madfoon", "emoji": null, "desc": "Chicken buried and slow-cooked with spiced rice", "tag": ""}, {"hd": true, "id": "mandi3", "en": "Chicken Haneeth", "ar": "حنيذ دجاج", "opts": [["", 26]], "img": "chicken-haneeth", "emoji": null, "desc": "Tender oven-roasted haneeth chicken", "tag": ""}, {"hd": false, "id": "mandi4", "en": "Chicken Grill + Hummus", "ar": "دجاج مشوي مع حمص", "opts": [["Half", 18], ["Full", 34]], "img": "chicken-charcoal", "emoji": null, "desc": "Grilled chicken served with hummus", "tag": ""}, {"hd": false, "id": "mandi5", "en": "Chicken Grill Half with Rice", "ar": "نص دجاج مشوي مع أرز", "opts": [["", 22]], "img": "chicken-charcoal", "emoji": null, "desc": "Half grilled chicken on rice", "tag": ""}, {"hd": false, "id": "mandi6", "en": "Mix Mandi Platter", "ar": "طبق مندي لأربعة أشخاص", "opts": [["", 99]], "img": "mix-mandi", "emoji": null, "desc": "Feeds 4 people · mixed meats on mandi rice", "tag": "Family"}]}, {"id": "lamb", "en": "Lamb", "ar": "منتجات لحم", "icon": "🐑", "items": [{"hd": true, "id": "lamb0", "en": "Lamb Mandi", "ar": "لحم مندي", "opts": [["", 55]], "img": "lamb-mandi", "emoji": null, "desc": "Classic lamb mandi on smoked rice", "tag": "Popular"}, {"hd": true, "id": "lamb1", "en": "Lamb Madbhi", "ar": "لحم مظبي", "opts": [["", 57]], "img": "lamb-madbhi", "emoji": null, "desc": "Stone-grilled lamb with rice", "tag": ""}, {"hd": true, "id": "lamb2", "en": "Lamb Madfoon", "ar": "لحم مدفون", "opts": [["", 56]], "img": "lamb-madfoon", "emoji": null, "desc": "Slow-buried lamb, falling off the bone", "tag": ""}, {"hd": true, "id": "lamb3", "en": "Lamb Haneeth Shoulder", "ar": "حنيذ كتف لحم", "opts": [["", 74]], "img": "lamb-shoulder", "emoji": null, "desc": "Whole roasted lamb shoulder", "tag": ""}, {"hd": true, "id": "lamb4", "en": "Lamb Haneeth Ribs", "ar": "حنيذ ضلوع لحم", "opts": [["", 74]], "img": "lamb-ribs", "emoji": null, "desc": "Roasted lamb ribs haneeth style", "tag": ""}, {"hd": false, "id": "lamb5", "en": "Lamb Shank", "ar": "لحم وصلة", "opts": [["", 35]], "img": "lamb-shank", "emoji": null, "desc": "Braised lamb shank with rice", "tag": ""}]}, {"id": "grills", "en": "Grills", "ar": "مشاوي", "icon": "🔥", "items": [{"hd": true, "id": "grills0", "en": "Meat Tikka", "ar": "لحم تكا", "opts": [["Plate", 29], ["1 KG", 79]], "img": "meat-tikka", "emoji": null, "desc": "Charcoal-grilled marinated meat cubes", "tag": ""}, {"hd": true, "id": "grills1", "en": "Meat Kabab", "ar": "كباب لحم", "opts": [["Plate", 29], ["1 KG", 79]], "img": "meat-kabab", "emoji": null, "desc": "Minced meat kabab off the grill", "tag": ""}, {"hd": true, "id": "grills2", "en": "Shish Tawouk", "ar": "شيش طاووق", "opts": [["Plate", 27], ["1 KG", 79]], "img": "sheesh-tawook", "emoji": null, "desc": "Garlic-marinated chicken skewers", "tag": "Popular"}, {"hd": true, "id": "grills3", "en": "Chicken Kabab", "ar": "دجاج كباب", "opts": [["Plate", 26], ["1 KG", 79]], "img": "chicken-kabab", "emoji": null, "desc": "Spiced minced chicken kabab", "tag": ""}, {"hd": true, "id": "grills4", "en": "Chicken Yoghurt Tikka", "ar": "تكا بالروب", "opts": [["Plate", 28], ["1 KG", 79]], "img": "yoghurt-tikka", "emoji": null, "desc": "Chicken tikka in yoghurt marinade", "tag": ""}, {"hd": true, "id": "grills5", "en": "Al Muhajir SP Mix Grill", "ar": "مشاوي مشكلة خاصة بالمهاجر", "opts": [["", 39]], "img": "sp-mix-grill", "emoji": null, "desc": "House special mixed grill plate", "tag": "Chef's pick"}, {"hd": true, "id": "grills6", "en": "Mix Grill", "ar": "ميكس جريل", "opts": [["1 KG", 89], ["2 KG", 149]], "img": "mix-grill", "emoji": null, "desc": "Big sharing platter of all our grills", "tag": "Family"}, {"hd": false, "id": "grills7", "en": "Chicken Charcoal", "ar": "دجاج على الفحم", "opts": [["Half", 25], ["Full", 45]], "img": "chicken-charcoal", "emoji": null, "desc": "Whole chicken over charcoal", "tag": ""}, {"hd": false, "id": "grills8", "en": "Chicken Pepper Charcoal", "ar": "دجاج على الفحم مع فلفل أسود", "opts": [["Half", 25], ["Full", 45]], "img": "pepper-charcoal", "emoji": null, "desc": "Charcoal chicken with black pepper", "tag": ""}, {"hd": false, "id": "grills9", "en": "Chicken Green Chilli Charcoal", "ar": "دجاج على الفحم مع فلفل أخضر", "opts": [["Half", 25], ["Full", 45]], "img": "green-chilly", "emoji": null, "desc": "Charcoal chicken with green chilli", "tag": "Spicy"}, {"hd": false, "id": "grills10", "en": "Chicken Wings", "ar": "أجنحة الدجاج", "opts": [["", 18]], "img": "wings", "emoji": null, "desc": "Grilled chicken wings", "tag": ""}]}, {"id": "seafood", "en": "Fish & Arayes", "ar": "سمك وعرايس", "icon": "🐟", "items": [{"hd": false, "id": "seafood0", "en": "Sheri Grilled", "ar": "شيري مشوي", "opts": [["", 38]], "img": "sheri", "emoji": null, "desc": "Whole grilled sheri fish", "tag": ""}, {"hd": false, "id": "seafood1", "en": "Sea Bream Grilled", "ar": "سمك سيبريم مشوي", "opts": [["", 45]], "img": "sea-bream", "emoji": null, "desc": "Whole grilled sea bream", "tag": ""}, {"hd": false, "id": "seafood2", "en": "Arayes", "ar": "عرايس", "opts": [["Chicken", 25], ["Meat", 30]], "img": "arayes", "emoji": null, "desc": "Lebanese stuffed & grilled bread", "tag": ""}]}, {"id": "shawarma", "en": "Shawarma", "ar": "شاورما", "icon": "🌯", "items": [{"hd": false, "id": "shawarma0", "en": "Shawarma Sandwich", "ar": "ساندوتش شاورما", "opts": [["", 6]], "img": "shawarma", "emoji": null, "desc": "", "tag": ""}, {"hd": false, "id": "shawarma1", "en": "Shawarma Arabic", "ar": "شاورما عربية", "opts": [["", 12]], "img": "shawarma", "emoji": null, "desc": "", "tag": ""}, {"hd": false, "id": "shawarma2", "en": "Shawarma Platter", "ar": "طبق شاورما", "opts": [["", 20]], "img": "shawarma", "emoji": null, "desc": "", "tag": ""}]}, {"id": "goat", "en": "Whole Goat & Beef", "ar": "ذبائح ولحم بقري", "icon": "🎉", "items": [{"hd": false, "id": "goat0", "en": "Half Goat Mandi", "ar": "نصف تيس مندي", "opts": [["", 429]], "img": "goat", "emoji": null, "desc": "Feast for a group · order ahead", "tag": "Order ahead"}, {"hd": false, "id": "goat1", "en": "Half Goat Madbhi", "ar": "نصف تيس مظبي", "opts": [["", 449]], "img": "goat", "emoji": null, "desc": "Feast for a group · order ahead", "tag": "Order ahead"}, {"hd": false, "id": "goat2", "en": "Half Goat Madfoon", "ar": "نصف تيس مدفون", "opts": [["", 479]], "img": "goat", "emoji": null, "desc": "Feast for a group · order ahead", "tag": "Order ahead"}, {"hd": false, "id": "goat3", "en": "Full Goat Mandi", "ar": "تيس كامل مندي", "opts": [["", 799]], "img": "goat", "emoji": null, "desc": "Whole goat for big gatherings", "tag": "Order ahead"}, {"hd": false, "id": "goat4", "en": "Full Goat Madbhi", "ar": "تيس كامل مظبي", "opts": [["", 849]], "img": "goat", "emoji": null, "desc": "Whole goat for big gatherings", "tag": "Order ahead"}, {"hd": false, "id": "goat5", "en": "Full Goat Madfoon", "ar": "تيس كامل مدفون", "opts": [["", 899]], "img": "goat", "emoji": null, "desc": "Whole goat for big gatherings", "tag": "Order ahead"}, {"hd": true, "id": "goat6", "en": "Beef Mandi", "ar": "مندي لحم البقر", "opts": [["", 29]], "img": "beef-mandi", "emoji": null, "desc": "Beef special on mandi rice", "tag": ""}, {"hd": true, "id": "goat7", "en": "Beef Haneeth", "ar": "لحم البقر حنيذ", "opts": [["", 33]], "img": "beef-haneeth", "emoji": null, "desc": "Beef special, haneeth style", "tag": ""}, {"hd": true, "id": "goat8", "en": "Beef Madfoon", "ar": "مدفون لحم البقر", "opts": [["", 31]], "img": "lamb-madfoon", "emoji": null, "desc": "Beef special, madfoon style", "tag": ""}]}, {"id": "salads", "en": "Salads & Sides", "ar": "سلطات ومقبلات", "icon": "🥗", "items": [{"hd": true, "id": "salads0", "en": "Fattoush Salad", "ar": "سلطة فتوش", "opts": [["", 12]], "img": "fatush", "emoji": null, "desc": "", "tag": ""}, {"hd": true, "id": "salads1", "en": "Arabic Salad", "ar": "سلطة عربية", "opts": [["", 10]], "img": "arabic-salad", "emoji": null, "desc": "", "tag": ""}, {"hd": true, "id": "salads2", "en": "Arugula", "ar": "جرجير", "opts": [["", 10]], "img": "roket-salad", "emoji": null, "desc": "", "tag": ""}, {"hd": true, "id": "salads3", "en": "Yoghurt with Cucumber Salad", "ar": "سلطة الزبادي مع الخيار", "opts": [["", 11]], "img": "yoghurt-salad", "emoji": null, "desc": "", "tag": ""}, {"hd": true, "id": "salads4", "en": "Hummus", "ar": "الحمص", "opts": [["Small", 5], ["Large", 10]], "img": "hummus", "emoji": null, "desc": "", "tag": ""}, {"hd": true, "id": "salads5", "en": "Mutabbal", "ar": "متبل", "opts": [["Small", 5], ["Large", 10]], "img": "mutabbal", "emoji": null, "desc": "", "tag": ""}, {"hd": true, "id": "salads6", "en": "Tahina", "ar": "طحينة", "opts": [["Small", 5], ["Large", 10]], "img": "tahina", "emoji": null, "desc": "", "tag": ""}, {"hd": false, "id": "salads7", "en": "Garlic Paste", "ar": "معجون الثوم", "opts": [["Small", 5], ["Large", 10]], "img": null, "emoji": "🧄", "desc": "", "tag": ""}, {"hd": true, "id": "salads8", "en": "French Fries", "ar": "بطاطس مقلية", "opts": [["Small", 7], ["Large", 10]], "img": "fries", "emoji": null, "desc": "", "tag": ""}, {"hd": true, "id": "salads9", "en": "Mandi Rice", "ar": "أرز مندي", "opts": [["Small", 5], ["Large", 10]], "img": "mandi-rice", "emoji": null, "desc": "", "tag": ""}, {"hd": true, "id": "salads10", "en": "Soup", "ar": "شوربة", "opts": [["", 3]], "img": "soup", "emoji": null, "desc": "", "tag": ""}, {"hd": false, "id": "salads11", "en": "Yoghurt", "ar": "زبادي", "opts": [["", 3]], "img": null, "emoji": "🥛", "desc": "", "tag": ""}, {"hd": true, "id": "salads12", "en": "Mixed Pickles", "ar": "مخلل مشكل", "opts": [["", 3]], "img": "pickles", "emoji": null, "desc": "", "tag": ""}, {"hd": false, "id": "salads13", "en": "Tomato Sauce", "ar": "صلصة طماطم", "opts": [["", 3]], "img": null, "emoji": "🍅", "desc": "", "tag": ""}]}, {"id": "dessert", "en": "Kunafa", "ar": "كنافة", "icon": "🍯", "items": [{"hd": true, "id": "dessert0", "en": "Kunafa Cheese", "ar": "كنافة بالجبنة", "opts": [["", 14]], "img": "kunafa-cheese", "emoji": null, "desc": "Warm, stretchy cheese kunafa", "tag": ""}, {"hd": false, "id": "dessert1", "en": "Kunafa Cream", "ar": "كنافة الكريمية", "opts": [["", 14]], "img": "kunafa-cream", "emoji": null, "desc": "Silky cream-filled kunafa", "tag": ""}, {"hd": false, "id": "dessert2", "en": "Kunafa Pistachio", "ar": "كنافة بالفستق", "opts": [["", 16]], "img": "kunafa-pistachio", "emoji": null, "desc": "Topped with crushed pistachio", "tag": "Must try"}]}, {"id": "juices", "en": "Fresh Juices", "ar": "عصائر طازجة", "icon": "🥤", "items": [{"hd": false, "id": "juices0", "en": "Lemon Juice", "ar": "عصير ليمون", "opts": [["", 10]], "img": null, "emoji": "🍋", "desc": "", "tag": ""}, {"hd": false, "id": "juices1", "en": "Lemon Mint", "ar": "ليمون نعناع", "opts": [["", 10]], "img": null, "emoji": "🌿", "desc": "", "tag": ""}, {"hd": false, "id": "juices2", "en": "Apple Juice", "ar": "عصير تفاح", "opts": [["", 10]], "img": null, "emoji": "🍎", "desc": "", "tag": ""}, {"hd": false, "id": "juices3", "en": "Mint Mojito", "ar": "موهيتو بالنعناع", "opts": [["", 10]], "img": null, "emoji": "🍃", "desc": "", "tag": ""}, {"hd": false, "id": "juices4", "en": "Pineapple", "ar": "اناناس", "opts": [["", 10]], "img": null, "emoji": "🍍", "desc": "", "tag": ""}, {"hd": false, "id": "juices5", "en": "Avocado", "ar": "افوكادو", "opts": [["", 12]], "img": null, "emoji": "🥑", "desc": "", "tag": ""}, {"hd": false, "id": "juices6", "en": "Banana", "ar": "موز", "opts": [["", 10]], "img": null, "emoji": "🍌", "desc": "", "tag": ""}, {"hd": false, "id": "juices7", "en": "Mango", "ar": "مانجو", "opts": [["", 10]], "img": null, "emoji": "🥭", "desc": "", "tag": ""}, {"hd": false, "id": "juices8", "en": "Carrot Juice", "ar": "عصير الجزر", "opts": [["", 10]], "img": null, "emoji": "🥕", "desc": "", "tag": ""}, {"hd": false, "id": "juices9", "en": "Watermelon", "ar": "بطيخ", "opts": [["", 10]], "img": null, "emoji": "🍉", "desc": "", "tag": ""}, {"hd": false, "id": "juices10", "en": "Orange", "ar": "برتقال", "opts": [["", 10]], "img": null, "emoji": "🍊", "desc": "", "tag": ""}]}];
+const IMG = {};
+const WA_NUMBER = "971566322986";
+const $ = s => document.querySelector(s);
+const cart = {}; // key -> {item, opt, qty}
+const sel = {};  // item id -> option index
+const SMALL = new Set(["juices","salads","sandwich"]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// hero mosaic
+const heroPics = ["lamb-mandi","mix-grill","kunafa-pistachio","chicken-mandi","sheesh-tawook","faham-mandi","sea-bream","lamb-shank","meat-tikka","mix-mandi","chicken-charcoal","kunafa-cheese","lamb-ribs","sp-mix-grill","arayes","chicken-madbhi"];
+$("#mosaic").outerHTML = `<div class="herobg" style="background-image:url(photos/hero.jpg)"></div>`;
+$("#logo").src = "logo.png";
+$("#stItems").textContent = MENU.reduce((n,c)=>n+c.items.length,0);
+
+// chips + sections
+$("#chips").innerHTML = MENU.map((c,i)=>`<button class="chip${i?"":" on"}" data-c="${c.id}">${c.icon} ${esc(c.en)}</button>`).join("");
+function photo(it){
+  return it.img ? `<img loading="lazy" decoding="async" width="600" height="450" src="photos/${it.img}.jpg" onerror="this.style.visibility='hidden'" alt="${esc(it.en)}">` : `<div class="emo">${it.emoji||"🍽️"}</div>`;
+}
+function priceOf(it){ return it.opts[sel[it.id]||0][1]; }
+function keyOf(it){ return it.id+"|"+(sel[it.id]||0); }
+function cardHTML(it, small){
+  const opts = it.opts.length>1 ? `<div class="opts">${it.opts.map((o,i)=>`<button class="opt${(sel[it.id]||0)===i?" on":""}" data-o="${i}">${esc(o[0])} · ${o[1]}</button>`).join("")}</div>` : "";
+  return `<article class="card${small?" compact":""}${(!it.hd&&!small&&it.img)?" lo":""}${it.img?"":" nophoto"}" data-id="${it.id}" data-s="${esc((it.en+" "+it.ar).toLowerCase())}">
+    ${it.img ? `<div class="ph">${photo(it)}${it.tag?`<span class="tag">${esc(it.tag)}</span>`:""}</div>` : (it.tag?`<span class="tag" style="position:static;margin:12px 0 0 14px;align-self:flex-start">${esc(it.tag)}</span>`:"")}
+    <div class="body">
+      <div class="nm"><h3>${esc(it.en)}</h3>${small?"":`<span class="ar">${esc(it.ar)}</span>`}</div>
+      ${small?`<span class="ar" style="color:var(--mute);font-size:13px">${esc(it.ar)}</span>`:""}
+      ${it.desc && !small?`<p class="desc">${esc(it.desc)}</p>`:""}
+      ${opts}
+      <div class="row"><span class="price">${priceOf(it)}<small>AED</small></span><span class="ctl"></span></div>
+    </div></article>`;
+}
+$("#list").innerHTML = MENU.map(c=>`<section class="sec" id="s-${c.id}" data-c="${c.id}">
+  <div class="sec-h"><h2>${c.icon} ${esc(c.en)}</h2><span class="ar">${esc(c.ar)}</span></div>
+  <div class="grid${SMALL.has(c.id)?" small":""}">${c.items.map(it=>cardHTML(it,SMALL.has(c.id))).join("")}</div></section>`).join("");
+
+const ITEMS = {}; MENU.forEach(c=>c.items.forEach(it=>ITEMS[it.id]=it));
+
+function renderCtl(card){
+  const it = ITEMS[card.dataset.id], k = keyOf(it), q = cart[k]?.qty||0;
+  card.classList.toggle("off", !!it.off);
+  card.querySelector(".ctl").innerHTML = it.off ? "" : q ? `<div class="step"><button data-a="-" aria-label="Less">−</button><span>${q}</span><button data-a="+" aria-label="More">+</button></div>` : `<button class="add" data-a="+">Add +</button>`;
+  card.querySelector(".price").innerHTML = `${priceOf(it)}<small>AED</small>`;
+  const any = it.opts.some((_,i)=>cart[it.id+"|"+i]);
+  card.classList.toggle("has", !!any);
+}
+document.querySelectorAll(".card").forEach(renderCtl);
+
+function change(it, d){
+  if (it.off && d > 0) { toast(it.en + " is sold out today"); return; }
+  const k = keyOf(it);
+  if(!cart[k]) cart[k] = {it, opt:sel[it.id]||0, qty:0};
+  cart[k].qty += d;
+  if(cart[k].qty<=0) delete cart[k];
+  if(d>0){ toast(`Added ${it.en}`); navigator.vibrate?.(10); }
+  updateCart();
+}
+$("#list").addEventListener("click", e=>{
+  const card = e.target.closest(".card"); if(!card) return;
+  const it = ITEMS[card.dataset.id];
+  const o = e.target.closest(".opt");
+  if(o){ sel[it.id] = +o.dataset.o; card.querySelectorAll(".opt").forEach(b=>b.classList.toggle("on", b===o)); renderCtl(card); return; }
+  const a = e.target.closest("[data-a]");
+  if(a){ change(it, a.dataset.a==="+"?1:-1); renderCtl(card); return; }
+  if(e.target.closest(".ph") && it.img){ $("#lbImg").src = e.target.closest(".ph").querySelector("img").src; $("#lbCap").textContent = `${it.en} · ${it.ar}`; $("#lb").classList.add("show"); try{ history.pushState({lb:1},""); }catch(e){} }
+});
+$("#lb").onclick = ()=>{ $("#lb").classList.remove("show"); try{ if(history.state&&history.state.lb) history.back(); }catch(e){} };
+
+function total(){ return Object.values(cart).reduce((s,c)=>s+c.qty*c.it.opts[c.opt][1],0); }
+function count(){ return Object.values(cart).reduce((s,c)=>s+c.qty,0); }
+function updateCart(){
+  const n = count(), t = total();
+  $("#cnt").textContent = n; $("#cartTot").textContent = "AED "+t; $("#sumTot").textContent = "AED "+t;
+  const bar = $("#cartbar"); bar.classList.toggle("show", n>0); bar.classList.remove("bump"); void bar.offsetWidth; bar.classList.add("bump");
+  $("#cartList").innerHTML = n ? Object.entries(cart).map(([k,c])=>{
+    const o = c.it.opts[c.opt];
+    return `<div class="ci" data-k="${k}"><div class="t">${c.it.img?`<img src="thumbs/${c.it.img}.jpg" alt="">`:`<b style="font-size:18px;opacity:.7">${esc(c.it.en[0])}</b>`}</div>
+      <div class="m"><b>${esc(c.it.en)}</b><small>${o[0]?esc(o[0])+" · ":""}${o[1]} AED × ${c.qty} = ${o[1]*c.qty} AED</small></div>
+      <div class="step"><button data-a="-">−</button><span>${c.qty}</span><button data-a="+">+</button></div></div>`;
+  }).join("") : `<p style="color:var(--mute);text-align:center;padding:20px 0">Your order is empty.</p>`;
+  $("#send").disabled = !n;
+  try{ localStorage.setItem("baitalmuhajir_cart", JSON.stringify(Object.entries(cart).map(([k,c])=>[c.it.id,c.opt,c.qty]))); }catch(e){}
+}
+$("#cartList").addEventListener("click", e=>{
+  const a = e.target.closest("[data-a]"); if(!a) return;
+  const k = e.target.closest(".ci").dataset.k, c = cart[k];
+  c.qty += a.dataset.a==="+"?1:-1; if(c.qty<=0) delete cart[k];
+  updateCart(); const card = document.querySelector(`.card[data-id="${c.it.id}"]`); if(card) renderCtl(card);
+  if(!count()) closeSheet();
+});
+
+// restore saved cart
+try{ (JSON.parse(localStorage.getItem("baitalmuhajir_cart"))||[]).forEach(([id,opt,qty])=>{ const it=ITEMS[id]; if(it&&it.opts[opt]) cart[id+"|"+opt]={it,opt,qty}; }); }catch(e){}
+document.querySelectorAll(".card").forEach(renderCtl); updateCart(); $("#cartbar").classList.remove("bump");
+
+// sheet
+const openSheet=()=>{ if(Object.keys(cart).length) resetSheet(); $("#sheet").classList.add("show"); $("#veil").classList.add("show"); document.body.style.overflow="hidden"; try{ if(!history.state||!history.state.sheet) history.pushState({sheet:1},""); }catch(e){} refreshMenu(); };
+/* after "Order received!", go back to a normal, empty order panel */
+const resetSheet=()=>{ const dn=$("#doneBox"); if(dn && dn.style.display!=="none"){ dn.style.display="none"; $(".sh-b:not(#doneBox)").style.display=""; $(".sh-f").style.display=""; } };
+const closeSheet=(fromBack)=>{ if(!$("#sheet").classList.contains("show")) return; $("#sheet").classList.remove("show"); $("#veil").classList.remove("show"); document.body.style.overflow=""; setTimeout(resetSheet, 350); if(fromBack!==true){ try{ if(history.state&&history.state.sheet) history.back(); }catch(e){} } };
+window.addEventListener("popstate", ()=>{ if($("#lb").classList.contains("show")) { $("#lb").classList.remove("show"); return; } if($("#sheet").classList.contains("show")) closeSheet(true); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ if($("#lb").classList.contains("show")) $("#lb").classList.remove("show"); else closeSheet(); } });
+$("#cartbar").onclick=openSheet; $("#veil").onclick=()=>closeSheet(); $("#close").onclick=()=>closeSheet();
+let mode="Delivery", pay="Cash";
+$("#mode").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; mode=b.dataset.m; $("#mode").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); $("#addrWrap").style.display = mode==="Delivery"?"":"none"; $("#tableWrap").style.display = mode==="Dine-in"?"":"none"; $("#payLine").textContent = mode==="Delivery" ? "💵 Payment: cash on delivery" : "💵 Payment: pay at the restaurant"; };
+$("#fTable").addEventListener("input",e=>{ const v=e.target.value.replace(/\D/g,"").slice(0,3); if(v!==e.target.value) e.target.value=v; });
+
+$("#fPhone").removeAttribute("maxlength");
+$("#fPhone").addEventListener("input",e=>{ let v=e.target.value.replace(/\D/g,""); if(v.startsWith("00971")) v="0"+v.slice(5); else if(v.startsWith("971")) v="0"+v.slice(3); else if(v.length===9 && v.startsWith("5")) v="0"+v; if(v.length>10) { toast("Phone number is 10 digits, e.g. 0501234567"); v=v.slice(0,10); } if(v!==e.target.value) e.target.value=v; });
+try{ $("#fName").value=localStorage.getItem("am_name")||""; $("#fPhone").value=localStorage.getItem("am_phone")||""; $("#fAddr").value=localStorage.getItem("am_addr")||""; }catch(e){}
+
+let loc = "";
+try { loc = localStorage.getItem("am_loc") || ""; } catch (e) {}
+function showLoc() { if (loc) { $("#locBtn").classList.add("done"); $("#locBtn").innerHTML = "✓ Location added <small>Tap to update</small>"; $("#locOk").innerHTML = `<a href="${loc}" target="_blank" rel="noopener" style="color:var(--ok)">Check it on the map</a>`; } }
+showLoc();
+$("#locBtn").onclick = () => {
+  if (!navigator.geolocation) { toast("Location is not available on this phone"); return; }
+  $("#locBtn").innerHTML = "Finding your location… <small>Please allow location access</small>";
+  navigator.geolocation.getCurrentPosition(p => {
+    loc = "https://maps.google.com/?q=" + p.coords.latitude.toFixed(6) + "," + p.coords.longitude.toFixed(6);
+    try { localStorage.setItem("am_loc", loc); } catch (e) {}
+    showLoc(); toast("Location added");
+  }, err => {
+    $("#locBtn").classList.remove("done");
+    $("#locBtn").innerHTML = "📍 Share my location <small>" + (err.code === 1 ? "Location was blocked. Allow it in your phone settings, or type the address." : "Could not find location. Try again outside or near a window.") + "</small>";
+  }, {enableHighAccuracy: true, timeout: 15000, maximumAge: 60000});
+};
+
+function sendFail(msg, viaWA){
+  const btn=$("#send"); btn.disabled=false; btn.innerHTML="✅ Send order";
+  let f=$("#sendFail"); if(!f){ f=document.createElement("div"); f.id="sendFail"; f.style.cssText="margin-top:10px;text-align:center"; $(".sh-f").appendChild(f); }
+  f.innerHTML=`<p style="color:#ffb4a8;font-weight:700;margin:0 0 8px">${esc(msg)}</p><button class="lnk" id="tryWA" style="width:100%;justify-content:center">💬 Send this order on WhatsApp instead</button>`;
+  $("#tryWA").onclick=()=>{ viaWA(); f.remove(); };
+}
+$("#send").onclick=async()=>{
+  const name=$("#fName").value.trim(), phone=$("#fPhone").value.trim(), addr=mode==="Delivery"?$("#fAddr").value.trim():"", note=$("#fNote").value.trim(), table=mode==="Dine-in"?$("#fTable").value.trim():"";
+  const pin = mode==="Delivery" ? loc : "";
+  if(!name){ toast("Please enter your name"); $("#fName").focus(); return; }
+  if(!/^0\d{9}$/.test(phone)){ toast("Phone number must be 10 digits and start with 0 (e.g. 0501234567)"); $("#fPhone").focus(); return; }
+  if(mode==="Delivery" && !addr){ toast("Please add a delivery address"); $("#fAddr").focus(); return; }
+  if(mode==="Dine-in" && !table){ toast("Please enter your table number"); $("#fTable").focus(); return; }
+  const old=$("#sendFail"); if(old) old.remove();
+  try{ localStorage.setItem("am_name",name); localStorage.setItem("am_phone",phone); if(mode==="Delivery") localStorage.setItem("am_addr",addr); }catch(e){}
+  const btn = $("#send"); btn.disabled = true; btn.textContent = "Sending your order…";
+  // make sure prices and sold-out are the restaurant's latest
+  const before = JSON.stringify(Object.values(cart).map(c=>[c.it.id,c.opt,c.qty,c.it.opts[c.opt][1]]));
+  if (sb) { await refreshMenu(); }
+  const after = JSON.stringify(Object.values(cart).map(c=>[c.it.id,c.opt,c.qty,c.it.opts[c.opt][1]]));
+  if (before !== after) { btn.disabled=false; btn.innerHTML="✅ Send order"; toast(Object.keys(cart).length ? "Prices or available dishes changed. Please check your order and send again." : "Sorry, these dishes are sold out now."); return; }
+  if (!Object.keys(cart).length) { btn.disabled=false; btn.innerHTML="✅ Send order"; return; }
+  const lines = Object.values(cart).map(c=>{ const o=c.it.opts[c.opt]; return `${c.qty} x ${c.it.en}${o[0]?" ("+o[0]+")":""} = ${o[1]*c.qty} AED`; });
+  const L = [`*NEW ORDER - Bait Al Muhajir*`, ``, `*ORDER DETAILS*`, ...lines, `*Total: AED ${total()}*`, `Type: ${mode}${table?" - Table "+table:""}`, `Payment: ${mode==="Delivery"?"Cash on delivery":"Pay at the restaurant"}`];
+  if (note) L.push(`Note: ${note}`);
+  L.push(``, `*CUSTOMER*`, `Name: ${name}`, `Phone: ${phone}`);
+  if (mode==="Delivery") { L.push(``, `*LOCATION*`, `Address: ${addr}`); L.push(pin ? `Google Maps pin: ${pin}` : `Google Maps pin: not shared - please call the customer for the exact location`); }
+  const msg = L.join("\n");
+  const viaWA = () => window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  if (!sb) { btn.disabled=false; btn.innerHTML="✅ Send order"; viaWA(); return; }
+  const track = newTrack();
+  const payload = {track, mode, name, phone, addr, loc: pin, table, note, total: total(), items: Object.values(cart).map(c => { const o = c.it.opts[c.opt]; return {mid: c.it.id, name: c.it.en, opt: o[0] || "Regular", price: o[1], qty: c.qty}; })};
+  let res;
+  try { res = await Promise.race([sb.from("web_orders").insert({data: payload}), new Promise(r => setTimeout(() => r({error: {message: "timeout"}}), 15000))]); }
+  catch (e) { res = {error: e || {message: "network"}}; }
+  if (res && res.error) {
+    const m = String(res.error.message || "");
+    return sendFail(/too many/i.test(m) ? "The restaurant is very busy. Please try again in a minute." : m === "timeout" ? "No answer from the restaurant yet. Check your internet and tap Send again." : "Could not send your order. Check your internet and tap Send again.", viaWA);
+  }
+  btn.disabled = false; btn.innerHTML = "✅ Send order";
+  Object.keys(cart).forEach(k => delete cart[k]); updateCart(); document.querySelectorAll(".card").forEach(renderCtl);
+  $("#fNote").value = ""; $("#fTable").value = "";
+  let dn = $("#doneBox"); if (!dn) { dn = document.createElement("div"); dn.id = "doneBox"; dn.className = "sh-b"; $(".sh-b").after(dn); }
+  $(".sh-b:not(#doneBox)").style.display = "none"; dn.style.display = "";
+  dn.innerHTML = `<div class="done"><div class="big">✅</div><h3>Order received!</h3><p>The restaurant has your order and will prepare it now.</p><p>Total: <b>AED ${payload.total}</b> · ${mode === "Delivery" ? "cash on delivery" : "pay at the restaurant"}${table ? " · Table " + esc(table) : ""}</p><p>We will call ${esc(phone)} if we need anything.</p><a class="lnk" style="justify-content:center;margin-top:12px" href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener">💬 Chat with us on WhatsApp</a></div>`;
+  $(".sh-f").style.display = "none";
+  saveTrack({t: track, at: Date.now(), total: payload.total, mode});
+  dn.insertAdjacentHTML("beforeend", `<button class="wa" style="margin-top:14px;background:var(--saffron);color:#2a1a00" id="trackNow">📍 Track your order</button><button class="lnk" style="width:100%;justify-content:center;margin-top:10px" id="newOrder">🍽️ Order something else</button>`);
+  $("#trackNow").onclick = () => { closeSheet(); setTimeout(() => openTrack(track), 360); };
+  $("#newOrder").onclick = () => { closeSheet(); };
+  setTimeout(trackBarTick, 1500);
+};
+
+// cloud: orders go straight to the restaurant POS; prices and sold-out follow the POS menu
+let sb = null, menuAt = 0;
+function applyMenu(pm) {
+  const byId = {}; pm.forEach(m => byId[m.id] = m);
+  Object.values(ITEMS).forEach(it => {
+    const m = byId[it.id]; if (!m) return;
+    it.off = m.active === false;
+    it.opts.forEach((o, i) => { if (m.opts[i] && +m.opts[i][1] > 0) o[1] = +m.opts[i][1]; });
+  });
+  let dropped = 0; Object.keys(cart).forEach(k => { if (cart[k].it.off) { delete cart[k]; dropped++; } });
+  document.querySelectorAll(".card").forEach(card => {
+    const it = ITEMS[card.dataset.id];
+    card.querySelectorAll(".opt").forEach((b, i) => b.textContent = (it.opts[i][0]) + " · " + it.opts[i][1]);
+    renderCtl(card);
+  });
+  updateCart(); $("#cartbar").classList.remove("bump");
+  if (dropped) toast("Some dishes in your order are sold out now and were removed.");
+}
+async function refreshMenu(force) {
+  if (!sb || (!force && Date.now() - menuAt < 20000)) return;
+  try {
+    const r = await Promise.race([sb.from("pos_docs").select("data").eq("kind", "menu").eq("id", "main").maybeSingle(), new Promise(res => setTimeout(() => res({}), 6000))]);
+    const pm = r && r.data && r.data.data && r.data.data.menu; if (!pm) return;
+    menuAt = Date.now(); applyMenu(pm);
+  } catch (e) {}
+}
+function initCloud() {
+  if (sb || !window.supabase) return;
+  try { sb = window.supabase.createClient("https://qtbienwagrmlnmatlzyf.supabase.co", "sb_publishable__bDazFdJWO74hgENrAIksw_oH3QXcNO", {auth: {persistSession: false}}); } catch (e) { sb = null; return; }
+  refreshMenu(true);
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initCloud); else initCloud();
+window.addEventListener("load", initCloud);
+setInterval(() => { if (!document.hidden) refreshMenu(true); }, 120000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshMenu(); });
+
+
+// ---------- order tracking (no login: each order has a long secret code that only this phone knows) ----------
+function newTrack() { const a = new Uint8Array(18); crypto.getRandomValues(a); return btoa(String.fromCharCode(...a)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+const okTrack = t => /^[A-Za-z0-9_-]{20,64}$/.test(t || "");
+function trackList() { try { const L = JSON.parse(localStorage.getItem("am_track") || "[]"); return Array.isArray(L) ? L.filter(x => x && okTrack(x.t) && Date.now() - x.at < 3 * 864e5) : []; } catch (e) { return []; } }
+function saveTrack(x) { try { const L = trackList().filter(y => y.t !== x.t); L.unshift(x); localStorage.setItem("am_track", JSON.stringify(L.slice(0, 5))); } catch (e) {} }
+function hideTrack(t) { try { const L = trackList(); const y = L.find(z => z.t === t); if (y) { y.hidden = true; localStorage.setItem("am_track", JSON.stringify(L)); } } catch (e) {} }
+const TRK = {t: "", d: null, timer: 0, at: 0};
+const tTime = ms => ms ? new Date(+ms).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) : "";
+const FINAL = s => s === "done" || s === "cancelled";
+function trkSteps(d) {
+  const ty = d.type === "delivery" ? "delivery" : d.type === "table" ? "table" : "pickup";
+  const S = [["sent", "📨", "Order sent", d.created], ["open", "👨‍🍳", "Confirmed – being cooked", d.accepted]];
+  if (ty === "delivery") S.push(["ready", "📦", "Packed and ready", d.readyAt], ["out", "🛵", "On the way" + (d.driver ? " with " + d.driver : ""), d.outAt], ["done", "🎉", "Delivered", d.closed]);
+  else if (ty === "table") S.push(["ready", "🍽️", "Served at your table", d.readyAt], ["done", "✅", "Paid – thank you!", d.closed]);
+  else S.push(["ready", "📦", "Ready – please collect it", d.readyAt], ["done", "✅", "Collected – enjoy!", d.closed]);
+  const rank = {sent: 0, new: 0, sched: 0, open: 1, ready: 2, out: 3, done: 9}[d.status] ?? 0;
+  const pos = {sent: 0, open: 1, ready: 2, out: 3, done: 9};
+  const L = S.map(([k, ic, l, t]) => ({k, ic, l, t, ok: pos[k] <= rank, cur: false}));
+  const last = L.map(x => x.ok).lastIndexOf(true); if (last >= 0) L[last].cur = true;
+  return L;
+}
+function trkNow(d) {
+  const del = d.type === "delivery", pick = d.type !== "delivery" && d.type !== "table";
+  if (d.status === "cancelled") return ["❌", "Sorry, we could not take this order", d.reason ? "Reason: " + d.reason : "Please call us for details."];
+  if (d.status === "sent" || d.status === "new") return ["⏳", "Waiting for the restaurant to confirm", "This usually takes a minute or two."];
+  if (d.status === "sched") return ["📅", "Scheduled", d.schedAt ? "We will start cooking before " + new Date(+d.schedAt).toLocaleString([], {weekday: "short", hour: "numeric", minute: "2-digit"}) : ""];
+  if (d.status === "open") return ["👨‍🍳", "Your food is being cooked", del && d.eta ? "Expected at your door around " + tTime(d.eta) : pick && d.eta ? "Ready around " + tTime(d.eta) : ""];
+  if (d.status === "ready") return del ? ["📦", "Packed – waiting for the driver", d.eta ? "Expected around " + tTime(d.eta) : ""] : d.type === "table" ? ["🍽️", "Served – enjoy your meal", ""] : ["📦", "Ready – please collect it", "Show order #" + (d.no || "") + " at the counter"];
+  if (d.status === "out") return ["🛵", "On the way" + (d.driver ? " – " + d.driver : ""), d.eta ? "Expected around " + tTime(d.eta) : ""];
+  if (d.status === "done") return ["🎉", del ? "Delivered – enjoy your meal!" : d.type === "table" ? "Paid – thank you!" : "Collected – enjoy!", "Thank you for ordering from Bait Al Muhajir"];
+  return ["📨", "Order sent", ""];
+}
+function renderTrack() {
+  const box = $("#trk .box"), d = TRK.d;
+  if (!box) return;
+  if (!d) { box.innerHTML = `<div class="hd"><h3>Your order</h3><button data-x>✕</button></div><div class="now"><div class="ic">⏳</div><div><b>${TRK.err ? "We could not find this order" : "Loading…"}</b><span>${TRK.err ? "Check the link, or call us on 056 632 2986." : ""}</span></div></div>`; return; }
+  const [ic, big, small] = trkNow(d), bad = d.status === "cancelled";
+  const steps = bad ? "" : `<ul class="steps">${trkSteps(d).map(x => `<li class="${x.ok ? "ok" : ""} ${x.cur && !FINAL(d.status) ? "cur" : ""}"><span class="d">${x.ok ? "✓" : ""}</span><div>${x.ic} ${esc(x.l)}${x.ok && x.t ? `<small>${tTime(x.t)}</small>` : ""}</div></li>`).join("")}</ul>`;
+  const its = (Array.isArray(d.items) ? d.items : []).slice(0, 30).map(i => `<div><span>${esc(String(i.q ?? ""))} × ${esc(String(i.n ?? ""))}${i.o && i.o !== "Regular" ? " (" + esc(String(i.o)) + ")" : ""}</span></div>`).join("");
+  box.innerHTML = `<div class="hd"><h3>Order ${d.no ? "#" + esc(String(d.no)) : ""}</h3><button data-x aria-label="Close">✕</button></div>
+    <div class="now ${bad ? "bad" : ""}"><div class="ic">${ic}</div><div><b>${esc(big)}</b><span>${esc(small)}</span></div></div>${steps}
+    <div class="its">${its}<div style="margin-top:6px;color:var(--ink)"><b>Total</b><b>AED ${esc(String(d.total ?? ""))}</b></div></div>
+    <div class="acts"><a href="tel:0566322986">📞 Call us</a><a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener">💬 WhatsApp</a>${navigator.share ? `<button data-share>🔗 Share link</button>` : ""}</div>
+    <div class="upd">${FINAL(d.status) ? "" : "Updates by itself · last checked " + tTime(TRK.at)}</div>`;
+}
+async function fetchTrack(t) {
+  if (!sb) initCloud();
+  if (!sb || !okTrack(t)) return null;
+  try { const {data, error} = await sb.rpc("track_order", {t}); if (error) return undefined; return data || null; } catch (e) { return undefined; }
+}
+async function pollTrack() {
+  clearTimeout(TRK.timer);
+  if (!TRK.t || !$("#trk").classList.contains("show")) return;
+  const d = await fetchTrack(TRK.t);
+  if (d === null) { TRK.err = true; if (!TRK.d) renderTrack(); }
+  else if (d) { TRK.d = d; TRK.err = false; TRK.at = Date.now(); renderTrack(); }
+  if (!TRK.d || !FINAL(TRK.d.status)) TRK.timer = setTimeout(pollTrack, document.hidden ? 30000 : 8000);
+}
+function openTrack(t) {
+  if (!okTrack(t)) return;
+  let el = $("#trk");
+  if (!el) {
+    el = document.createElement("div"); el.id = "trk"; el.innerHTML = `<div class="box" role="dialog" aria-label="Order tracking"></div>`; document.body.appendChild(el);
+    el.addEventListener("click", e => { if (e.target === el || e.target.closest("[data-x]")) closeTrack(); if (e.target.closest("[data-share]")) navigator.share({title: "My Bait Al Muhajir order", url: location.origin + location.pathname + "#t=" + TRK.t}).catch(() => {}); });
+  }
+  if (TRK.t !== t) { TRK.t = t; TRK.d = null; TRK.err = false; }
+  el.classList.add("show"); document.body.style.overflow = "hidden"; { const bar = $("#trkBar"); if (bar) bar.classList.remove("show"); } renderTrack(); pollTrack();
+  try { history.pushState({trk: 1}, ""); } catch (e) {}
+}
+function closeTrack(fromBack) { const el = $("#trk"); if (!el || !el.classList.contains("show")) return; el.classList.remove("show"); document.body.style.overflow = ""; clearTimeout(TRK.timer); trackBarTick(); if (fromBack !== true) { try { if (history.state && history.state.trk) history.back(); } catch (e) {} } }
+window.addEventListener("popstate", () => { const el = $("#trk"); if (el && el.classList.contains("show")) closeTrack(true); });
+// small bar at the top while an order is still going
+let barT = 0;
+async function trackBarTick() {
+  clearTimeout(barT);
+  const L = trackList().filter(x => !x.hidden && Date.now() - x.at < 864e5).slice(0, 3);
+  let bar = $("#trkBar");
+  if (!L.length) { if (bar) bar.classList.remove("show"); return; }
+  let best = null;
+  for (const x of L) { const d = await fetchTrack(x.t); if (d && (!FINAL(d.status) || Date.now() - (+(d.closed || d.cancelAt || 0)) < 2 * 3600e3)) { best = {x, d}; break; } }
+  if (!bar) { bar = document.createElement("div"); bar.id = "trkBar"; document.body.appendChild(bar);
+    bar.addEventListener("click", e => { const t = bar.dataset.t; if (e.target.closest(".x")) { hideTrack(t); bar.classList.remove("show"); return; } openTrack(t); }); }
+  if (!best || ($("#trk") && $("#trk").classList.contains("show"))) { bar.classList.remove("show"); if (best) barT = setTimeout(trackBarTick, 15000); return; }
+  const [ic, big] = trkNow(best.d);
+  bar.dataset.t = best.x.t;
+  bar.innerHTML = `<span class="ic">${ic}</span><span class="tx"><b>Your order ${best.d.no ? "#" + esc(String(best.d.no)) : ""}</b><span>${esc(big)}</span></span><button class="go">Track</button><button class="x" aria-label="Hide">✕</button>`;
+  bar.classList.add("show");
+  if (!FINAL(best.d.status)) barT = setTimeout(trackBarTick, document.hidden ? 60000 : 15000);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if ($("#trk") && $("#trk").classList.contains("show")) pollTrack(); else trackBarTick(); } });
+function trackFromLink() { const m = /[#&]t=([A-Za-z0-9_-]{20,64})/.exec(location.hash); if (m) { if (!trackList().some(x => x.t === m[1])) saveTrack({t: m[1], at: Date.now()}); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} setTimeout(() => openTrack(m[1]), 300); } else setTimeout(trackBarTick, 1200); }
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", trackFromLink); else trackFromLink();
+
+// search
+const normQ = t => t.replace(/[ىي]/g, "ي").replace(/[أإآا]/g, "ا").replace(/ة/g, "ه").replace(/[\u064B-\u0652]/g, "");
+$("#q").addEventListener("input", e=>{
+  const q = normQ(e.target.value.trim().toLowerCase()); let shown=0;
+  document.querySelectorAll(".sec").forEach(sec=>{
+    let any=0; sec.querySelectorAll(".card").forEach(c=>{ const ok=!q||normQ(c.dataset.s).includes(q); c.style.display=ok?"":"none"; if(ok){any++; c.classList.add("in");} });
+    sec.style.display = any?"":"none"; shown+=any;
+  });
+  $("#empty").style.display = shown?"none":"block";
+  clearTimeout(window.__sq); window.__sq = setTimeout(() => { const bar = $(".topbar").getBoundingClientRect().height, top = $("#list").getBoundingClientRect().top + window.scrollY - bar - 8; if (Math.abs(window.scrollY - top) > 40) { jumping = setTimeout(() => jumping = 0, 900); window.scrollTo({top: Math.max(0, shown ? top : $("#empty").getBoundingClientRect().top + window.scrollY - bar - 60)}); } }, 250);
+});
+
+// chips scroll + scrollspy
+let jumping = 0;
+function markChip(id) {
+  const box = $("#chips");
+  document.querySelectorAll(".chip").forEach(c => {
+    const on = c.dataset.c === id; c.classList.toggle("on", on);
+    if (on) box.scrollTo({left: c.offsetLeft - (box.clientWidth - c.offsetWidth) / 2, behavior: "smooth"});
+  });
+}
+$("#chips").onclick = e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const sec = document.getElementById("s-" + b.dataset.c);
+  const bar = $(".topbar").getBoundingClientRect().height;
+  const y = sec.getBoundingClientRect().top + window.scrollY - bar - 8;
+  markChip(b.dataset.c);
+  sec.querySelectorAll(".card").forEach(c => c.classList.add("in"));
+  clearTimeout(jumping); jumping = setTimeout(() => jumping = 0, 1200);
+  window.scrollTo({top: y, behavior: "smooth"});
+};
+window.addEventListener("scroll", () => { if (!jumping && window.scrollY < ($("#list").getBoundingClientRect().top + window.scrollY - 300)) { const f = document.querySelector(".chip"); if (f && !f.classList.contains("on")) markChip(f.dataset.c); } }, {passive: true});
+const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !jumping) markChip(en.target.dataset.c); }), {rootMargin: "-45% 0px -50% 0px"});
+document.querySelectorAll(".sec").forEach(s=>spy.observe(s));
+const rev = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); rev.unobserve(en.target);} }),{rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".card").forEach(c=>rev.observe(c));
+
+let tt; function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("show"), Math.max(1800, Math.min(6000, t.length*65))); }
+</script>
+</body>
+</html>
