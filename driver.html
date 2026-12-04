@@ -87,10 +87,10 @@ function draw(d) {
   JOBS = d.jobs || [];
   if (!JOBS.length) { $("#list").innerHTML = `<div class="empty">No deliveries for you right now.<br>New ones appear here by themselves.</div>`; return; }
   $("#list").innerHTML = JOBS.map(j => {
-    const st = sent.has(j.id) ? "sent" : j.status, ch = j.changeFor && +j.changeFor > +j.total ? +j.changeFor - +j.total : 0;
+    const st = sent.has(j.id) ? "sent" : j.status, due = Math.max(0, +j.total - (+j.paid || 0)), ch = !(+j.paid) && j.changeFor && +j.changeFor > +j.total ? +j.changeFor - +j.total : 0;
     const map = j.loc || (j.addr ? "https://maps.google.com/?q=" + encodeURIComponent(j.addr) : "");
     return `<div class="card"><div class="top"><span class="no">#${esc(j.no)}</span><span class="chip c-${st}">${LBL[st] || esc(st)}</span></div>
-      <div class="cash">Collect AED ${money(j.total)}</div>${ch ? `<div class="chg">Customer pays AED ${money(j.changeFor)} – bring change AED ${money(ch)}</div>` : ""}
+      ${+j.paid ? (due > 0.009 ? `<div class="cash">Paid · collect only AED ${money(due)}</div>` : `<div class="cash" style="color:#16794a">✅ PAID · collect nothing</div>`) : `<div class="cash">Collect AED ${money(j.total)}</div>`}${ch ? `<div class="chg">Customer pays AED ${money(j.changeFor)} – bring change AED ${money(ch)}</div>` : ""}
       <div class="who">${esc(j.name || "Customer")}</div><div class="addr">${esc(j.addr || "")}</div>
       ${j.note ? `<div class="note">📝 ${esc(j.note)}</div>` : ""}
       ${j.eta ? `<div class="addr">Deliver by ${tm(j.eta)}</div>` : ""}
@@ -114,7 +114,7 @@ let cur = null;
 $("#list").addEventListener("click", e => {
   const b = e.target.closest(".done"); if (!b) return;
   const j = JOBS.find(x => x.id === b.dataset.id); if (!j) return;
-  cur = j; $("#cfT").textContent = "Delivered #" + j.no + "?"; $("#cfP").textContent = "You gave the food to " + (j.name || "the customer") + " and collected AED " + money(j.total) + ".";
+  cur = j; $("#cfT").textContent = "Delivered #" + j.no + "?"; const due = Math.max(0, +j.total - (+j.paid || 0)); $("#cfP").textContent = "You gave the food to " + (j.name || "the customer") + (due > 0.009 ? " and collected AED " + money(due) + "." : ". It was paid already, so no cash.");
   $("#cf").style.display = "flex";
 });
 $("#cfNo").onclick = () => { $("#cf").style.display = "none"; cur = null; };

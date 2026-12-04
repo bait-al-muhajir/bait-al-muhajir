@@ -257,6 +257,7 @@ begin
       'name', p.data->'cust'->>'name', 'phone', p.data->'cust'->>'phone',
       'addr', p.data->'cust'->>'addr', 'loc', p.data->'cust'->>'loc',
       'note', p.data->>'note', 'total', public.order_total(p.data), 'changeFor', p.data->'changeFor',
+      'paid', case when p.data->'prepaid'->>'amt' ~ '^[0-9.]+$' then (p.data->'prepaid'->>'amt')::numeric else 0 end,
       'eta', p.data->'eta', 'outAt', p.data->'outAt', 'trip', p.data->'trip',
       'items', coalesce((select jsonb_agg(jsonb_build_object('n', i->>'name', 'o', i->>'opt', 'q', i->'qty'))
                            from jsonb_array_elements(case when jsonb_typeof(p.data->'items') = 'array' then p.data->'items' else '[]'::jsonb end) i
@@ -270,7 +271,7 @@ begin
   ) x;
 
   select count(*) filter (where (p.data->>'closed')::bigint >= day0),
-         coalesce(sum(public.order_total(p.data)) filter (where coalesce(p.data->>'settled', 'false') <> 'true'), 0)
+         coalesce(sum(greatest(0, public.order_total(p.data) - case when p.data->'prepaid'->>'amt' ~ '^[0-9.]+$' then (p.data->'prepaid'->>'amt')::numeric else 0 end)) filter (where coalesce(p.data->>'settled', 'false') <> 'true'), 0)
     into n_today, cash
     from public.pos_docs p
    where p.kind = 'order' and p.updated_at > now() - interval '7 days'
