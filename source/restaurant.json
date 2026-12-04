@@ -59,5 +59,6 @@
   "store_key": "baitalmuhajir",
   "pos_app_name": "Bait POS",
   "email": "owner@baitalmuhajir.ae",
-  "vapid_public": "BOW66Kc6WWI2lNvAgB6JUW8_eOGiDE6Wh9Zf0-J36hm2GDyX367DjMntgykydnE9D5eHRr8Y9us2zcd3KjNCCY8"
+  "vapid_public": "BOW66Kc6WWI2lNvAgB6JUW8_eOGiDE6Wh9Zf0-J36hm2GDyX367DjMntgykydnE9D5eHRr8Y9us2zcd3KjNCCY8",
+  "trn": "105310415200003"
 }
