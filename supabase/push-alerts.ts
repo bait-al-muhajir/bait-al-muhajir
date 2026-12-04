@@ -55,7 +55,7 @@ function computeEvents(webRows, docRows, now) {
     const label = p.no ? " #" + p.no : "";
     if (age < TEN) ev.push({key: "new:" + p.wid, roles: ["cashier", "waiter"], title: "🔔 New online order" + label, body: desc + " · tap to open", tag: "new-" + p.wid});
     const k = Math.floor(age / TEN);
-    if (k >= 1 && k <= 6) ev.push({key: "late:" + p.wid + ":" + k, roles: ["cashier", "waiter", "owner"], title: "⏰ Online order" + label + " waiting " + mins + " min", body: "Please confirm or reject it now · " + desc, tag: "late-" + p.wid});
+    if (k >= 1 && k <= 6) ev.push({key: "late:" + p.wid + ":" + k, roles: ["cashier", "waiter"], title: "⏰ Online order" + label + " waiting " + mins + " min", body: "Please confirm or reject it now · " + desc, tag: "late-" + p.wid});
   }
   for (const r of docRows) { const d = r.data || {}, c = d.cancel || {}; if (d.status === "cancelled" && c.at && now - c.at < 2 * 3600e3) ev.push({key: "canc:" + r.id, roles: ["owner"], title: d.prevStatus === "new" ? "✕ Online order rejected" : "✕ Order cancelled", body: "#" + d.no + " · " + money(orderTotal(d)) + " · " + (c.reason || "") + (c.remark && c.remark !== "Rejected online order" ? " – " + c.remark : "") + (c.by ? " · by " + c.by : ""), tag: "canc-" + r.id}); }
   return ev;
