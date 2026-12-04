@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1c1714">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bait Al Muhajir Driver">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Bait Al Muhajir – Driver</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Tahoma,sans-serif;background:#f4efe9;color:#1c1714;-webkit-text-size-adjust:100%}
+header{background:#1c1714;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px}
+header img{width:44px;height:44px;border-radius:12px;background:#fff;object-fit:contain}
+header .t{flex:1;min-width:0}
+header b{display:block;font-size:18px}
+header span{font-size:13px;opacity:.75}
+#rf{background:#e2302a;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700}
+main{padding:14px;max-width:640px;margin:0 auto}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sum div{background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:0 1px 3px #0001}
+.sum small{display:block;color:#7a6a5d;font-size:13px}
+.sum b{font-size:22px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+.top{display:flex;align-items:center;gap:8px}
+.no{font-size:22px;font-weight:800}
+.chip{border-radius:20px;padding:4px 10px;font-size:13px;font-weight:700;margin-left:auto;white-space:nowrap}
+.c-open{background:#fff1d6;color:#8a5a00}.c-ready{background:#dff3ff;color:#075a8a}.c-out{background:#e3f7e8;color:#126b2c}.c-sent{background:#ece6ff;color:#4b2fa0}
+.cash{font-size:26px;font-weight:800;margin:8px 0 2px}
+.chg{color:#b3261e;font-weight:700;font-size:15px}
+.who{font-size:17px;font-weight:700;margin-top:8px}
+.addr{color:#4a3f37;font-size:15px;margin-top:2px;word-break:break-word}
+.note{background:#fff7e0;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:15px}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.btns a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:12px;background:#f1ebe4;color:#1c1714;text-decoration:none;font-weight:700;font-size:15px}
+.done{width:100%;margin-top:10px;min-height:58px;border:0;border-radius:14px;background:#1f9d4b;color:#fff;font-size:19px;font-weight:800}
+.done:disabled{background:#9bbfa8}
+details{margin-top:10px;font-size:15px}
+summary{cursor:pointer;color:#7a6a5d;font-weight:700}
+details div{padding:3px 0}
+.empty{text-align:center;color:#7a6a5d;padding:40px 10px;font-size:17px}
+.msg{background:#fdecea;color:#8c1d18;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:600;display:none}
+#cf{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:9}
+#cf .box{background:#fff;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:640px}
+#cf h3{margin:0 0 6px;font-size:21px}
+#cf p{margin:0 0 14px;font-size:17px}
+#cf .row{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+#cf button{min-height:56px;border:0;border-radius:14px;font-size:18px;font-weight:800}
+#cfNo{background:#f1ebe4}#cfYes{background:#1f9d4b;color:#fff}
+.upd{text-align:center;color:#7a6a5d;font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt=""><div class="t"><b id="hi">Bait Al Muhajir</b><span>Driver · my deliveries</span></div><button id="rf">↻</button></header>
+<main>
+  <div class="msg" id="msg"></div>
+  <div class="sum"><div><small>Delivered today</small><b id="today">–</b></div><div><small>Cash with you</small><b id="cash">–</b></div></div>
+  <div id="list"><div class="empty">Loading…</div></div>
+  <div class="upd" id="upd"></div>
+</main>
+<div id="cf"><div class="box"><h3 id="cfT"></h3><p id="cfP"></p><div class="row"><button id="cfNo">Back</button><button id="cfYes">✅ Yes, delivered</button></div></div></div>
+<script>
+const SB = "https://qtbienwagrmlnmatlzyf.supabase.co", KEYPUB = "sb_publishable__bDazFdJWO74hgENrAIksw_oH3QXcNO", LS = "baitalmuhajir_driver_key";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
+const money = n => (Math.round((+n || 0) * 100) / 100).toFixed(2).replace(/\.00$/, "");
+const tm = t => { const d = new Date(+t); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+const intl = p => { p = String(p || "").replace(/\D/g, ""); return p.startsWith("971") ? p : p.startsWith("0") ? "971" + p.slice(1) : p; };
+let key = (location.hash.match(/k=([A-Za-z0-9_-]{24,64})/) || [])[1] || "";
+try { if (key) localStorage.setItem(LS, key); else key = localStorage.getItem(LS) || ""; } catch (e) {}
+const sent = new Set();
+async function rpc(fn, args) {
+  const r = await fetch(SB + "/rest/v1/rpc/" + fn, {method: "POST", headers: {"apikey": KEYPUB, "Authorization": "Bearer " + KEYPUB, "Content-Type": "application/json"}, body: JSON.stringify(args)});
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+function showMsg(t) { const m = $("#msg"); m.textContent = t || ""; m.style.display = t ? "block" : "none"; }
+const LBL = {open: "🍳 Cooking", ready: "🛍️ Ready – collect", out: "🛵 On the way", sent: "✅ Sent to cashier"};
+let JOBS = [];
+function draw(d) {
+  $("#hi").textContent = "Hi " + (d.name || "");
+  $("#today").textContent = d.today || 0;
+  $("#cash").textContent = "AED " + money(d.cash);
+  JOBS = d.jobs || [];
+  if (!JOBS.length) { $("#list").innerHTML = `<div class="empty">No deliveries for you right now.<br>New ones appear here by themselves.</div>`; return; }
+  $("#list").innerHTML = JOBS.map(j => {
+    const st = sent.has(j.id) ? "sent" : j.status, ch = j.changeFor && +j.changeFor > +j.total ? +j.changeFor - +j.total : 0;
+    const map = j.loc || (j.addr ? "https://maps.google.com/?q=" + encodeURIComponent(j.addr) : "");
+    return `<div class="card"><div class="top"><span class="no">#${esc(j.no)}</span><span class="chip c-${st}">${LBL[st] || esc(st)}</span></div>
+      <div class="cash">Collect AED ${money(j.total)}</div>${ch ? `<div class="chg">Customer pays AED ${money(j.changeFor)} – bring change AED ${money(ch)}</div>` : ""}
+      <div class="who">${esc(j.name || "Customer")}</div><div class="addr">${esc(j.addr || "")}</div>
+      ${j.note ? `<div class="note">📝 ${esc(j.note)}</div>` : ""}
+      ${j.eta ? `<div class="addr">Deliver by ${tm(j.eta)}</div>` : ""}
+      <div class="btns">${j.phone ? `<a href="tel:${esc(j.phone)}">📞 Call</a><a href="https://wa.me/${intl(j.phone)}">💬 Chat</a>` : `<span></span><span></span>`}${map ? `<a href="${esc(map)}" target="_blank" rel="noopener">📍 Map</a>` : `<span></span>`}</div>
+      <details><summary>${(n => n + (n === 1 ? " item" : " items"))((j.items || []).reduce((s, i) => s + (+i.q || 0), 0))}</summary>${(j.items || []).map(i => `<div>${esc(i.q)} × ${esc(i.n)}${i.o && i.o !== "Regular" ? " (" + esc(i.o) + ")" : ""}</div>`).join("")}</details>
+      ${st === "ready" || st === "out" ? `<button class="done" data-id="${esc(j.id)}">✅ Delivered</button>` : st === "open" ? `<div class="upd">The food is still being prepared.</div>` : `<div class="upd">The cashier will close it in a moment.</div>`}</div>`;
+  }).join("");
+}
+let busy = false;
+async function load() {
+  if (!key) { showMsg("This link is not complete. Open the link the restaurant sent you on WhatsApp."); $("#list").innerHTML = ""; return; }
+  if (busy) return; busy = true;
+  try {
+    const d = await rpc("driver_me", {k: key});
+    if (!d || !d.ok) { showMsg("This link is not active any more. Ask the restaurant for your new link."); $("#list").innerHTML = ""; }
+    else { showMsg(""); (d.jobs || []).forEach(j => { if (j.status === "sent") sent.add(j.id); }); draw(d); $("#upd").textContent = "Updated " + tm(Date.now()); }
+  } catch (e) { showMsg(navigator.onLine ? "Could not load. Trying again…" : "No internet. Trying again…"); }
+  busy = false;
+}
+let cur = null;
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest(".done"); if (!b) return;
+  const j = JOBS.find(x => x.id === b.dataset.id); if (!j) return;
+  cur = j; $("#cfT").textContent = "Delivered #" + j.no + "?"; $("#cfP").textContent = "You gave the food to " + (j.name || "the customer") + " and collected AED " + money(j.total) + ".";
+  $("#cf").style.display = "flex";
+});
+$("#cfNo").onclick = () => { $("#cf").style.display = "none"; cur = null; };
+$("#cfYes").onclick = async () => {
+  const j = cur; if (!j) return; $("#cfYes").disabled = true;
+  try {
+    const r = await rpc("driver_done", {k: key, o: j.id});
+    if (r && r.ok) { sent.add(j.id); $("#cf").style.display = "none"; load(); }
+    else { $("#cf").style.display = "none"; alert(r && r.msg === "status" ? "The cashier already changed this order. Please call the restaurant." : r && r.msg === "not yours" ? "This order is not with you any more." : "Could not send. Try again."); load(); }
+  } catch (e) { alert("No internet. Try again when you have signal."); }
+  $("#cfYes").disabled = false; cur = null;
+};
+$("#rf").onclick = load;
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+setInterval(() => { if (!document.hidden) load(); }, 20000);
+load();
+</script>
+</body>
+</html>
