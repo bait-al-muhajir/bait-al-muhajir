@@ -77,10 +77,24 @@ async function rest(path: string, init: RequestInit = {}) {
 }
 const iso = (ms: number) => encodeURIComponent(new Date(ms).toISOString());
 
+// a POS screen can also wake this function (backup for when the database's own timer cannot reach it)
+const CORS = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS"};
+async function isStaff(req: Request) {
+  const tk = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!tk.startsWith("eyJ")) return false;
+  try {
+    const r = await fetch(URL0 + "/auth/v1/user", {headers: {apikey: KEYS[0] || "", Authorization: "Bearer " + tk}});
+    if (!r.ok) return false;
+    const u = await r.json();
+    return !!(u && u.app_metadata && u.app_metadata.staff === true);
+  } catch (_) { return false; }
+}
+
 Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", {headers: CORS});
   try {
     const cfg = (await rest("push_config?id=eq.1&select=*"))[0];
-    if (!cfg || req.headers.get("x-cron-secret") !== cfg.cron_secret) return new Response("forbidden", {status: 403});
+    if (!cfg || (req.headers.get("x-cron-secret") !== cfg.cron_secret && !(await isStaff(req)))) return new Response("forbidden", {status: 403, headers: CORS});
     const now = Date.now();
     const web = await rest(`web_orders?select=id,created_at,processed,data&created_at=gte.${iso(now - 3 * 3600e3)}&order=created_at.asc&limit=200`);
     const docs = await rest(`pos_docs?select=id,data&kind=eq.order&updated_at=gte.${iso(now - 6 * 3600e3)}&limit=1000`);
@@ -102,8 +116,8 @@ Deno.serve(async (req) => {
       }
     }
     if (Math.random() < 0.02) await rest(`push_log?at=lt.${iso(now - 3 * 86400e3)}`, {method: "DELETE"});
-    return new Response(JSON.stringify({events: events.length, sent, gone}), {headers: {"Content-Type": "application/json"}});
+    return new Response(JSON.stringify({events: events.length, sent, gone}), {headers: {...CORS, "Content-Type": "application/json"}});
   } catch (e) {
-    return new Response("error: " + (e as Error).message, {status: 500});
+    return new Response("error: " + (e as Error).message, {status: 500, headers: CORS});
   }
 });

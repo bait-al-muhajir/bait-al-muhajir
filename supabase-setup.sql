@@ -304,4 +304,10 @@ end $$;
 revoke all on function public.driver_done(text, text) from public;
 grant execute on function public.driver_done(text, text) to anon, authenticated;
 
+
+-- Newer Supabase projects do not give the server (Edge Functions) automatic access to new tables
+grant usage on schema public to service_role;
+grant select, insert, update, delete on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
 select 'Driver app update done ✅' as result;
