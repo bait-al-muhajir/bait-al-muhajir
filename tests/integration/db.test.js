@@ -249,9 +249,8 @@ describe("dishes removed with a reason (as the POS saves them)", () => {
 
 describe("the update script for the live database", () => {
   it("fixes removed dishes on a database built from the current live setup, and changes no data", async () => {
-    const {execSync} = await import("node:child_process");
-    const live = execSync("git show HEAD:supabase-setup.sql", {cwd: REPO}).toString();
-    if (!live.includes("<> 'true'")) return; // already fixed upstream
+    // the functions as they were live on 5 Dec 2026 (before the fix): removed dishes only counted as removed when exactly true
+    const live = readFileSync(resolve(REPO, "supabase-setup.sql"), "utf8").replaceAll("coalesce(i->>'void', 'false') = 'false'", "coalesce(i->>'void', 'false') <> 'true'");
     const c = await db.connect();
     try {
       await c.query("drop schema if exists livecopy cascade");
