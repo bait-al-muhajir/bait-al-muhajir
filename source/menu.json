@@ -1212,6 +1212,209 @@
      "tag": ""
     }
    ]
+  },
+  {
+   "id": "drinks",
+   "en": "Soft Drinks",
+   "ar": "مشروبات غازية",
+   "icon": "🥫",
+   "items": [
+    {
+     "id": "drinks0",
+     "en": "7 Up Can",
+     "ar": "سفن أب علبة",
+     "opts": [
+      [
+       "Regular",
+       3
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks1",
+     "en": "Dew Can",
+     "ar": "ماونتن ديو علبة",
+     "opts": [
+      [
+       "Regular",
+       3
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks2",
+     "en": "Pepsi Can",
+     "ar": "بيبسي علبة",
+     "opts": [
+      [
+       "Regular",
+       3
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks3",
+     "en": "Diet Pepsi",
+     "ar": "بيبسي دايت",
+     "opts": [
+      [
+       "Regular",
+       3
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks4",
+     "en": "Mirinda",
+     "ar": "ميرندا",
+     "opts": [
+      [
+       "Regular",
+       3
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks5",
+     "en": "Kinza Cola",
+     "ar": "كينزا كولا",
+     "opts": [
+      [
+       "Regular",
+       3
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks6",
+     "en": "Kinza Citrus",
+     "ar": "كينزا حمضيات",
+     "opts": [
+      [
+       "Regular",
+       3
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks7",
+     "en": "Kinza Diet",
+     "ar": "كينزا دايت",
+     "opts": [
+      [
+       "Regular",
+       3
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks8",
+     "en": "Kinza Lemon",
+     "ar": "كينزا ليمون",
+     "opts": [
+      [
+       "Regular",
+       3
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks9",
+     "en": "Pepsi 1.5 Litre",
+     "ar": "بيبسي 1.5 لتر",
+     "opts": [
+      [
+       "Regular",
+       7
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks10",
+     "en": "Laban Up",
+     "ar": "لبن أب",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥛",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks11",
+     "en": "Soda",
+     "ar": "صودا",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "drinks12",
+     "en": "Small Water",
+     "ar": "ماء صغير",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "💧",
+     "desc": "",
+     "tag": ""
+    }
+   ]
   }
  ],
  "migration": {
