@@ -490,7 +490,8 @@ function applyMenu(pm) {
     const m = byId[it.id];
     /* a dish the owner removed from the POS menu can no longer be ordered */
     if (!m) { it.off = true; return; }
-    it.off = m.active === false;
+    /* sold out today only: dishes switched off before the last 2:00 AM (UAE) are back on sale */
+    it.off = m.active === false && (!m.offAt || m.offAt >= (n => { const d = new Date(n + 4 * 3600e3); d.setUTCHours(2, 0, 0, 0); let t = d.getTime() - 4 * 3600e3; if (t > n) t -= 864e5; return t; })(Date.now()));
     it.opts.forEach((o, i) => { if (m.opts[i] && +m.opts[i][1] > 0) o[1] = +m.opts[i][1]; });
   });
   let dropped = 0; Object.keys(cart).forEach(k => { if (cart[k].it.off) { delete cart[k]; dropped++; } });
