@@ -90,10 +90,10 @@ function draw(d) {
   $("#trip").textContent = outs.length ? "🧭 Trip started " + tm(Math.min(...outs)) + " · " + Math.max(0, Math.round((Date.now() - Math.min(...outs)) / 60e3)) + " min" : "";
   if (!JOBS.length) { $("#list").innerHTML = `<div class="empty">No deliveries for you right now.<br>New ones appear here by themselves.</div>`; return; }
   $("#list").innerHTML = JOBS.map(j => {
-    const st = sent.has(j.id) ? "sent" : j.status, due = Math.max(0, +j.total - (+j.paid || 0)), ch = !(+j.paid) && j.changeFor && +j.changeFor > +j.total ? +j.changeFor - +j.total : 0;
+    const st = sent.has(j.id) ? "sent" : j.status, due = Math.max(0, +j.total - (+j.paid || 0)), ch = !(+j.paid) && !j.card && j.changeFor && +j.changeFor > +j.total ? +j.changeFor - +j.total : 0;
     const map = j.loc || (j.addr ? "https://maps.google.com/?q=" + encodeURIComponent(j.addr) : "");
     return `<div class="card"><div class="top"><span class="no">#${esc(j.no)}</span><span class="chip c-${st}">${LBL[st] || esc(st)}</span></div>
-      ${+j.paid ? (due > 0.009 ? `<div class="cash">Paid · collect only AED ${money(due)}</div>` : `<div class="cash" style="color:#16794a">✅ PAID · collect nothing</div>`) : `<div class="cash">Collect AED ${money(j.total)}</div>`}${ch ? `<div class="chg">Customer pays AED ${money(j.changeFor)} – bring change AED ${money(ch)}</div>` : ""}
+      ${+j.paid ? (due > 0.009 ? `<div class="cash">Paid · collect only AED ${money(due)}</div>` : `<div class="cash" style="color:#16794a">✅ PAID · collect nothing</div>`) : (j.card ? `<div class="cash" style="color:#1f5fa8">💳 CARD · AED ${money(j.total)}<div style="font-size:14px">Take the card machine</div></div>` : `<div class="cash">Collect AED ${money(j.total)}</div>`)}${ch ? `<div class="chg">Customer pays AED ${money(j.changeFor)} – bring change AED ${money(ch)}</div>` : ""}
       <div class="who">${esc(j.name || "Customer")}</div><div class="addr">${esc(j.addr || "")}</div>
       ${j.note ? `<div class="note">📝 ${esc(j.note)}</div>` : ""}
       ${j.eta ? `<div class="addr">Deliver by ${tm(j.eta)}</div>` : ""}

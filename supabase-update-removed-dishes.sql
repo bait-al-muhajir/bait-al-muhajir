@@ -78,6 +78,7 @@ begin
       'name', p.data->'cust'->>'name', 'phone', p.data->'cust'->>'phone',
       'addr', p.data->'cust'->>'addr', 'loc', p.data->'cust'->>'loc',
       'note', p.data->>'note', 'total', public.order_total(p.data), 'changeFor', p.data->'changeFor',
+      'card', coalesce(p.data->>'dpay', '') = 'Card',
       'paid', case when p.data->'prepaid'->>'amt' ~ '^[0-9.]+$' then (p.data->'prepaid'->>'amt')::numeric else 0 end,
       'eta', p.data->'eta', 'outAt', p.data->'outAt', 'trip', p.data->'trip',
       'items', coalesce((select jsonb_agg(jsonb_build_object('n', i->>'name', 'o', i->>'opt', 'q', i->'qty'))
