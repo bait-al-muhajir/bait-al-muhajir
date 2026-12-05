@@ -1041,6 +1041,329 @@
    ]
   },
   {
+   "id": "snacks",
+   "en": "Tea & Snacks",
+   "ar": "شاي ووجبات خفيفة",
+   "icon": "☕",
+   "items": [
+    {
+     "id": "snacks14",
+     "en": "Fresh Milk Tea",
+     "ar": "شاي بالحليب الطازج",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "🍵",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks15",
+     "en": "Karak Tea",
+     "ar": "شاي كرك",
+     "opts": [
+      [
+       "Regular",
+       1
+      ]
+     ],
+     "photo": null,
+     "emoji": "☕",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks16",
+     "en": "Karak Tea (Big)",
+     "ar": "شاي كرك كبير",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "☕",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks17",
+     "en": "Black Tea",
+     "ar": "شاي أسود",
+     "opts": [
+      [
+       "Regular",
+       1
+      ]
+     ],
+     "photo": null,
+     "emoji": "🍵",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks18",
+     "en": "Boost",
+     "ar": "بوست",
+     "opts": [
+      [
+       "Regular",
+       3
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥤",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks19",
+     "en": "Black Coffee",
+     "ar": "قهوة سوداء",
+     "opts": [
+      [
+       "Regular",
+       1.5
+      ]
+     ],
+     "photo": null,
+     "emoji": "☕",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks20",
+     "en": "Milk Coffee",
+     "ar": "قهوة بالحليب",
+     "opts": [
+      [
+       "Regular",
+       2.5
+      ]
+     ],
+     "photo": null,
+     "emoji": "☕",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks0",
+     "en": "Samoosa Chicken",
+     "ar": "سمبوسة دجاج",
+     "opts": [
+      [
+       "Regular",
+       1.5
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥟",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks1",
+     "en": "Samoosa Veg",
+     "ar": "سمبوسة خضار",
+     "opts": [
+      [
+       "Regular",
+       1
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥟",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks2",
+     "en": "Kalmas",
+     "ar": "كلماس",
+     "opts": [
+      [
+       "Regular",
+       2.5
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥐",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks3",
+     "en": "Erachi Pathil",
+     "ar": "فطيرة لحم (إرتشي باتيل)",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥟",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks4",
+     "en": "Shawarma (Small)",
+     "ar": "شاورما صغيرة",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "🌯",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks5",
+     "en": "Banana Fry",
+     "ar": "موز مقلي",
+     "opts": [
+      [
+       "Regular",
+       1.5
+      ]
+     ],
+     "photo": null,
+     "emoji": "🍌",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks6",
+     "en": "Chicken Roll",
+     "ar": "رول دجاج",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "🌯",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks7",
+     "en": "Elanji",
+     "ar": "إيلانجي",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥞",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks8",
+     "en": "Panineer Petti",
+     "ar": "بانير بيتي",
+     "opts": [
+      [
+       "Regular",
+       2.5
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥐",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks9",
+     "en": "Chicken Bun",
+     "ar": "خبز بالدجاج",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "🍞",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks10",
+     "en": "Pakvada",
+     "ar": "باكوادا",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "🧆",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks11",
+     "en": "Alu Bonda",
+     "ar": "آلو بوندا",
+     "opts": [
+      [
+       "Regular",
+       1.5
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥔",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks12",
+     "en": "Elayada",
+     "ar": "إليادا",
+     "opts": [
+      [
+       "Regular",
+       2
+      ]
+     ],
+     "photo": null,
+     "emoji": "🍃",
+     "desc": "",
+     "tag": ""
+    },
+    {
+     "id": "snacks13",
+     "en": "Egg Puffs",
+     "ar": "بف بالبيض",
+     "opts": [
+      [
+       "Regular",
+       2.5
+      ]
+     ],
+     "photo": null,
+     "emoji": "🥚",
+     "desc": "",
+     "tag": ""
+    }
+   ]
+  },
+  {
    "id": "juices",
    "en": "Juices",
    "ar": "عصائر",

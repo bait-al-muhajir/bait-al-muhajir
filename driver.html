@@ -58,6 +58,7 @@ details div{padding:3px 0}
 <main>
   <div class="msg" id="msg"></div>
   <div class="sum"><div><small>Delivered today</small><b id="today">–</b></div><div><small>Cash with you</small><b id="cash">–</b></div></div>
+  <div id="trip" class="upd" style="font-size:16px;font-weight:700;color:#1c1714;margin:-4px 0 10px"></div>
   <div id="list"><div class="empty">Loading…</div></div>
   <div class="upd" id="upd"></div>
 </main>
@@ -85,6 +86,8 @@ function draw(d) {
   $("#today").textContent = d.today || 0;
   $("#cash").textContent = "AED " + money(d.cash);
   JOBS = d.jobs || [];
+  const outs = JOBS.filter(j => j.status === "out" || j.status === "sent").map(j => +j.outAt).filter(Boolean);
+  $("#trip").textContent = outs.length ? "🧭 Trip started " + tm(Math.min(...outs)) + " · " + Math.max(0, Math.round((Date.now() - Math.min(...outs)) / 60e3)) + " min" : "";
   if (!JOBS.length) { $("#list").innerHTML = `<div class="empty">No deliveries for you right now.<br>New ones appear here by themselves.</div>`; return; }
   $("#list").innerHTML = JOBS.map(j => {
     const st = sent.has(j.id) ? "sent" : j.status, due = Math.max(0, +j.total - (+j.paid || 0)), ch = !(+j.paid) && j.changeFor && +j.changeFor > +j.total ? +j.changeFor - +j.total : 0;
