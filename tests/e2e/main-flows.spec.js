@@ -140,3 +140,65 @@ test("end of day: day closing with the drawer count, and the sales report", asyn
   await S(page, () => go("reports"));
   await expect(page.locator("#main")).toContainText(aed(d0.price));
 });
+
+test("cashier: Reports and Old bills open (view and print only); an open takeaway can print its bill", async ({page}) => {
+  await start(page);
+  await tableOrder(page, 4, [0]); const d0 = await dish(page, 0); await send(page); await hideToast(page);
+  await openTable(page, 4); await page.click('#modal [data-a="pay"]'); await page.click("#pOk");
+  const paid = await lastOrder(page); expect(paid.status).toBe("done");
+  // an open takeaway order: Print bill in More options
+  await page.locator('[data-a="newOrder"]:visible').first().click();
+  await page.click('[data-a="startType"][data-type="takeaway"]');
+  await page.click('[data-a="addItem"] >> nth=0'); await send(page); await hideToast(page);
+  const ta = await lastOrder(page);
+  await S(page, id => { S.user.role = "cashier"; orderModal(id); }, ta.id);
+  await page.click("#modal details.more summary"); await page.click('#modal [data-a="reprintBill"]');
+  expect((await prints(page)).at(-1)).toContain("BILL");
+  await S(page, () => closeModal());
+  // menu shows Reports and Old bills for the cashier, not the activity log
+  await S(page, () => menuOpen());
+  await expect(page.locator('#modal [data-v="reports"]')).toBeVisible();
+  await expect(page.locator('#modal [data-v="oldbills"]')).toBeVisible();
+  await expect(page.locator('#modal [data-v="log"]')).toHaveCount(0);
+  await page.click('#modal [data-v="reports"]');
+  await expect(page.locator("#main")).toContainText("Reports");
+  await expect(page.locator("#main")).not.toContainText("Owner only");
+  // Old bills: today's paid bill is listed; search by number; view and print
+  await S(page, () => go("oldbills"));
+  await expect(page.locator("#main")).toContainText("#" + paid.no);
+  await page.fill("#obq", String(paid.no)); await page.dispatchEvent("#obq", "input");
+  await expect(page.locator("#main")).toContainText("Bill number " + paid.no);
+  const before = JSON.stringify(await S(page, id => S.orders.find(o => o.id === id), paid.id));
+  await page.click(`#main .card[data-id="${paid.id}"] b >> nth=0`);
+  await expect(page.locator("#modal")).toContainText(d0.name);
+  await expect(page.locator('#modal [data-a="addMore"], #modal [data-a="cancelOrder"]')).toHaveCount(0);
+  await page.click('#modal [data-a="obPrint"]');
+  const r = (await prints(page)).at(-1); expect(r).toContain("#" + paid.no); expect(r).toContain(d0.price.toFixed(2));
+  expect(JSON.stringify(await S(page, id => S.orders.find(o => o.id === id), paid.id))).toBe(before);   // order unchanged
+  // a waiter cannot open them
+  await S(page, () => { S.user.role = "waiter"; go("oldbills"); });
+  await expect(page.locator("#main")).not.toContainText("Old bills");
+});
+
+test("cashier changes the driver of a delivery that is already on the road", async ({page}) => {
+  await start(page);
+  await page.locator('[data-a="newOrder"]:visible').first().click();
+  await page.click('[data-a="startType"][data-type="takeaway"]');
+  await page.click('[data-a="addItem"] >> nth=0'); await send(page); await hideToast(page);
+  const o = await lastOrder(page);
+  await S(page, id => {
+    const x = S.orders.find(q => q.id === id), now = Date.now();
+    S.drivers.push({id: "d1", name: "Muneeb", phone: "0501111111", active: true}, {id: "d2", name: "Salim", phone: "0502222222", active: true});
+    Object.assign(x, {type: "delivery", cust: {name: "Rifat", phone: "0568865307", addr: "RDK A 504"}, driver: "d1", status: "out", outAt: now, readyAt: now});
+    S.user.role = "cashier"; staff().find(p => p.id === S.user.id).role = "cashier"; save(); go("delivery");
+  }, o.id);
+  await page.click(`#main [data-a="changeDriver"][data-id="${o.id}"]`);
+  await expect(page.locator("#modal")).toContainText("Change driver for #" + o.no);
+  await page.click('#modal [data-a="sendDriver"][data-d="d2"]');
+  expect((await S(page, id => S.orders.find(q => q.id === id), o.id)).driver).toBe("d2");
+  // also from the order pop-up, right next to the driver's name
+  await S(page, id => { closeModal(); orderModal(id); }, o.id);
+  await page.click('#modal [data-a="changeDriver"]');
+  await page.click('#modal [data-a="sendDriver"][data-d="d1"]');
+  expect((await S(page, id => S.orders.find(q => q.id === id), o.id)).driver).toBe("d1");
+});
