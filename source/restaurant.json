@@ -1,64 +1,66 @@
 {
-  "slug": "bait-al-muhajir",
-  "site_url": "https://bait-al-muhajir.pages.dev/",
-  "name": "Bait Al Muhajir Restaurant",
-  "short": "Bait Al Muhajir",
-  "legal": "Bait Al Muhajir Mandi Restaurant L.L.C SP",
-  "name_ar": "مطعم بيت المهاجر للمندي",
-  "short_ar": "بيت المهاجر",
-  "title": "Bait Al Muhajir · Mandi & Grill · Al Majaz 1 Sharjah",
-  "headline_html": "Mandi <span>&amp;</span> Grill",
-  "about": "Bait Al Muhajir: slow-cooked mandi, stone-grilled madbhi, charcoal grills, shawarma, warm kunafa and fresh juices.",
-  "seo_description": "Mandi, Madbhi, Madfoon, charcoal grills, shawarma, kunafa and fresh juices. Order online for delivery or pickup. Saed Muheir Building, near NMC, Al Majaz 1, Sharjah.",
-  "og_description": "Mandi, Madbhi & grills · Delivery and pickup · Al Majaz 1, Sharjah",
-  "og_alt": "Bait Al Muhajir – order Mandi online",
-  "area": "Al Majaz 1, Sharjah",
-  "address_lines": [
-    "Saed Muheir Building, near NMC",
-    "Al Majaz 1, Sharjah"
+ "slug": "bait-al-muhajir",
+ "site_url": "https://bait-al-muhajir.pages.dev/",
+ "name": "Bait Al Muhajir Restaurant",
+ "short": "Bait Al Muhajir",
+ "legal": "Bait Al Muhajir Mandi Restaurant L.L.C SP",
+ "name_ar": "مطعم بيت المهاجر للمندي",
+ "short_ar": "بيت المهاجر",
+ "title": "Bait Al Muhajir · Mandi & Grill · Al Majaz 1 Sharjah",
+ "headline_html": "Mandi <span>&amp;</span> Grill",
+ "about": "Bait Al Muhajir: slow-cooked mandi, stone-grilled madbhi, charcoal grills, shawarma, warm kunafa and fresh juices.",
+ "seo_description": "Mandi, Madbhi, Madfoon, charcoal grills, shawarma, kunafa and fresh juices. Order online for delivery or pickup. Saed Muheir Building, near NMC, Al Majaz 1, Sharjah.",
+ "og_description": "Mandi, Madbhi & grills · Delivery and pickup · Al Majaz 1, Sharjah",
+ "og_alt": "Bait Al Muhajir – order Mandi online",
+ "area": "Al Majaz 1, Sharjah",
+ "address_lines": [
+  "Saed Muheir Building, near NMC",
+  "Al Majaz 1, Sharjah"
+ ],
+ "address_ar": "بناية سعيد مهير، بالقرب من مستشفى إن إم سي، المجاز ١، الشارقة",
+ "receipt_address": "Saed Muheir Bldg, Al Majaz 1, Sharjah",
+ "maps_url": "https://www.google.com/maps/search/?api=1&query=Bait+Al+Muhajir+Mandi+Restaurant+Al+Majaz+1+Sharjah",
+ "phone": "0566322986",
+ "whatsapp": [
+  "0566322986",
+  "0542253747"
+ ],
+ "delivery_apps": [
+  [
+   "talabat",
+   "#ff5a00",
+   ""
   ],
-  "address_ar": "بناية سعيد مهير، بالقرب من مستشفى إن إم سي، المجاز ١، الشارقة",
-  "receipt_address": "Saed Muheir Bldg, Al Majaz 1, Sharjah",
-  "maps_url": "https://www.google.com/maps/search/?api=1&query=Bait+Al+Muhajir+Mandi+Restaurant+Al+Majaz+1+Sharjah",
-  "phone": "0566322986",
-  "whatsapp": [
-    "0566322986",
-    "0542253747"
+  [
+   "noon",
+   "#feee00",
+   "#222"
   ],
-  "delivery_apps": [
-    [
-      "talabat",
-      "#ff5a00",
-      ""
-    ],
-    [
-      "noon",
-      "#feee00",
-      "#222"
-    ],
-    [
-      "smiles",
-      "#7b2cbf",
-      ""
-    ],
-    [
-      "Careem",
-      "#00b140",
-      ""
-    ]
+  [
+   "smiles",
+   "#7b2cbf",
+   ""
   ],
-  "cards_accepted": true,
-  "colors": {
-    "primary": "#e2302a",
-    "primary2": "#ff6a3d",
-    "accent": "#f5b544"
-  },
-  "supabase_url": "https://qtbienwagrmlnmatlzyf.supabase.co",
-  "supabase_key": "sb_publishable__bDazFdJWO74hgENrAIksw_oH3QXcNO",
-  "staff_domain": "muhajir.staff",
-  "store_key": "baitalmuhajir",
-  "pos_app_name": "Bait POS",
-  "email": "owner@baitalmuhajir.ae",
-  "vapid_public": "BOW66Kc6WWI2lNvAgB6JUW8_eOGiDE6Wh9Zf0-J36hm2GDyX367DjMntgykydnE9D5eHRr8Y9us2zcd3KjNCCY8",
-  "trn": "105310415200003"
+  [
+   "Careem",
+   "#00b140",
+   ""
+  ]
+ ],
+ "cards_accepted": true,
+ "colors": {
+  "primary": "#e2302a",
+  "primary2": "#ff6a3d",
+  "accent": "#f5b544"
+ },
+ "supabase_url": "https://qtbienwagrmlnmatlzyf.supabase.co",
+ "supabase_key": "sb_publishable__bDazFdJWO74hgENrAIksw_oH3QXcNO",
+ "staff_domain": "muhajir.staff",
+ "store_key": "baitalmuhajir",
+ "pos_app_name": "Bait POS",
+ "email": "owner@baitalmuhajir.ae",
+ "vapid_public": "BOW66Kc6WWI2lNvAgB6JUW8_eOGiDE6Wh9Zf0-J36hm2GDyX367DjMntgykydnE9D5eHRr8Y9us2zcd3KjNCCY8",
+ "trn": "105310415200003",
+ "city": "Sharjah",
+ "driver_areas": "Al Majaz and Al Nahda"
 }

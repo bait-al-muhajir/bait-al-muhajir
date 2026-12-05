@@ -2,11 +2,12 @@
  "cats": [
   {
    "id": "mandi",
-   "en": "Mandi & Madbhi",
-   "ar": "مندي ومظبي",
+   "en": "Chicken",
+   "ar": "دجاج",
    "icon": "🍗",
    "items": [
     {
+     "id": "mandi0",
      "en": "Chicken Mandi",
      "ar": "مندي دجاج",
      "opts": [
@@ -16,9 +17,12 @@
       ]
      ],
      "photo": "chicken-mandi",
-     "desc": "Slow-cooked chicken on fragrant mandi rice"
+     "emoji": null,
+     "desc": "Slow-cooked chicken on fragrant mandi rice",
+     "tag": ""
     },
     {
+     "id": "mandi1",
      "en": "Chicken Madbhi (Al Faham Mandi)",
      "ar": "مظبي دجاج",
      "opts": [
@@ -28,9 +32,12 @@
       ]
      ],
      "photo": "chicken-madbhi",
-     "desc": "Chicken grilled on hot stones, served with rice"
+     "emoji": null,
+     "desc": "Chicken grilled on hot stones, served with rice",
+     "tag": ""
     },
     {
+     "id": "mandi2",
      "en": "Chicken Madfoon",
      "ar": "مدفون دجاج",
      "opts": [
@@ -40,9 +47,12 @@
       ]
      ],
      "photo": "chicken-madfoon",
-     "desc": "Chicken buried and slow-cooked with spiced rice"
+     "emoji": null,
+     "desc": "Chicken buried and slow-cooked with spiced rice",
+     "tag": ""
     },
     {
+     "id": "mandi3",
      "en": "Chicken Haneeth",
      "ar": "حنيذ دجاج",
      "opts": [
@@ -52,9 +62,12 @@
       ]
      ],
      "photo": "chicken-haneeth",
-     "desc": "Tender oven-roasted haneeth chicken"
+     "emoji": null,
+     "desc": "Tender oven-roasted haneeth chicken",
+     "tag": ""
     },
     {
+     "id": "mandi4",
      "en": "Chicken Grill + Hummus",
      "ar": "دجاج مشوي مع حمص",
      "opts": [
@@ -68,9 +81,12 @@
       ]
      ],
      "photo": "chicken-charcoal",
-     "desc": "Grilled chicken served with hummus"
+     "emoji": null,
+     "desc": "Grilled chicken served with hummus",
+     "tag": ""
     },
     {
+     "id": "mandi5",
      "en": "Chicken Grill Half with Rice",
      "ar": "نص دجاج مشوي مع أرز",
      "opts": [
@@ -80,9 +96,12 @@
       ]
      ],
      "photo": "chicken-charcoal",
-     "desc": "Half grilled chicken on rice"
+     "emoji": null,
+     "desc": "Half grilled chicken on rice",
+     "tag": ""
     },
     {
+     "id": "mandi6",
      "en": "Mix Mandi Platter",
      "ar": "طبق مندي لأربعة أشخاص",
      "opts": [
@@ -92,210 +111,12 @@
       ]
      ],
      "photo": "mix-mandi",
+     "emoji": null,
      "desc": "Feeds 4 people · mixed meats on mandi rice",
      "tag": "Family"
-    }
-   ]
-  },
-  {
-   "id": "lamb",
-   "en": "Lamb",
-   "ar": "منتجات لحم",
-   "icon": "🐑",
-   "items": [
-    {
-     "en": "Lamb Mandi",
-     "ar": "لحم مندي",
-     "opts": [
-      [
-       "Regular",
-       55
-      ]
-     ],
-     "photo": "lamb-mandi",
-     "desc": "Classic lamb mandi on smoked rice",
-     "tag": "Popular"
     },
     {
-     "en": "Lamb Madbhi",
-     "ar": "لحم مظبي",
-     "opts": [
-      [
-       "Regular",
-       57
-      ]
-     ],
-     "photo": "lamb-madbhi",
-     "desc": "Stone-grilled lamb with rice"
-    },
-    {
-     "en": "Lamb Madfoon",
-     "ar": "لحم مدفون",
-     "opts": [
-      [
-       "Regular",
-       56
-      ]
-     ],
-     "photo": "lamb-madfoon",
-     "desc": "Slow-buried lamb, falling off the bone"
-    },
-    {
-     "en": "Lamb Haneeth Shoulder",
-     "ar": "حنيذ كتف لحم",
-     "opts": [
-      [
-       "Regular",
-       74
-      ]
-     ],
-     "photo": "lamb-shoulder",
-     "desc": "Whole roasted lamb shoulder"
-    },
-    {
-     "en": "Lamb Haneeth Ribs",
-     "ar": "حنيذ ضلوع لحم",
-     "opts": [
-      [
-       "Regular",
-       74
-      ]
-     ],
-     "photo": "lamb-ribs",
-     "desc": "Roasted lamb ribs haneeth style"
-    },
-    {
-     "en": "Lamb Shank",
-     "ar": "لحم وصلة",
-     "opts": [
-      [
-       "Regular",
-       35
-      ]
-     ],
-     "photo": "lamb-shank",
-     "desc": "Braised lamb shank with rice"
-    }
-   ]
-  },
-  {
-   "id": "grills",
-   "en": "Grills",
-   "ar": "مشاوي",
-   "icon": "🔥",
-   "items": [
-    {
-     "en": "Meat Tikka",
-     "ar": "لحم تكا",
-     "opts": [
-      [
-       "Plate",
-       29
-      ],
-      [
-       "1 KG",
-       79
-      ]
-     ],
-     "photo": "meat-tikka",
-     "desc": "Charcoal-grilled marinated meat cubes"
-    },
-    {
-     "en": "Meat Kabab",
-     "ar": "كباب لحم",
-     "opts": [
-      [
-       "Plate",
-       29
-      ],
-      [
-       "1 KG",
-       79
-      ]
-     ],
-     "photo": "meat-kabab",
-     "desc": "Minced meat kabab off the grill"
-    },
-    {
-     "en": "Shish Tawouk",
-     "ar": "شيش طاووق",
-     "opts": [
-      [
-       "Plate",
-       27
-      ],
-      [
-       "1 KG",
-       79
-      ]
-     ],
-     "photo": "sheesh-tawook",
-     "desc": "Garlic-marinated chicken skewers",
-     "tag": "Popular"
-    },
-    {
-     "en": "Chicken Kabab",
-     "ar": "دجاج كباب",
-     "opts": [
-      [
-       "Plate",
-       26
-      ],
-      [
-       "1 KG",
-       79
-      ]
-     ],
-     "photo": "chicken-kabab",
-     "desc": "Spiced minced chicken kabab"
-    },
-    {
-     "en": "Chicken Yoghurt Tikka",
-     "ar": "تكا بالروب",
-     "opts": [
-      [
-       "Plate",
-       28
-      ],
-      [
-       "1 KG",
-       79
-      ]
-     ],
-     "photo": "yoghurt-tikka",
-     "desc": "Chicken tikka in yoghurt marinade"
-    },
-    {
-     "en": "Al Muhajir SP Mix Grill",
-     "ar": "مشاوي مشكلة خاصة بالمهاجر",
-     "opts": [
-      [
-       "Regular",
-       39
-      ]
-     ],
-     "photo": "sp-mix-grill",
-     "desc": "House special mixed grill plate",
-     "tag": "Chef's pick"
-    },
-    {
-     "en": "Mix Grill",
-     "ar": "ميكس جريل",
-     "opts": [
-      [
-       "1 KG",
-       89
-      ],
-      [
-       "2 KG",
-       149
-      ]
-     ],
-     "photo": "mix-grill",
-     "desc": "Big sharing platter of all our grills",
-     "tag": "Family"
-    },
-    {
+     "id": "grills7",
      "en": "Chicken Charcoal",
      "ar": "دجاج على الفحم",
      "opts": [
@@ -309,9 +130,12 @@
       ]
      ],
      "photo": "chicken-charcoal",
-     "desc": "Whole chicken over charcoal"
+     "emoji": null,
+     "desc": "Whole chicken over charcoal",
+     "tag": ""
     },
     {
+     "id": "grills8",
      "en": "Chicken Pepper Charcoal",
      "ar": "دجاج على الفحم مع فلفل أسود",
      "opts": [
@@ -325,9 +149,12 @@
       ]
      ],
      "photo": "pepper-charcoal",
-     "desc": "Charcoal chicken with black pepper"
+     "emoji": null,
+     "desc": "Charcoal chicken with black pepper",
+     "tag": ""
     },
     {
+     "id": "grills9",
      "en": "Chicken Green Chilli Charcoal",
      "ar": "دجاج على الفحم مع فلفل أخضر",
      "opts": [
@@ -341,10 +168,12 @@
       ]
      ],
      "photo": "green-chilly",
+     "emoji": null,
      "desc": "Charcoal chicken with green chilli",
      "tag": "Spicy"
     },
     {
+     "id": "grills10",
      "en": "Chicken Wings",
      "ar": "أجنحة الدجاج",
      "opts": [
@@ -354,17 +183,269 @@
       ]
      ],
      "photo": "wings",
-     "desc": "Grilled chicken wings"
+     "emoji": null,
+     "desc": "Grilled chicken wings",
+     "tag": ""
+    }
+   ]
+  },
+  {
+   "id": "lamb",
+   "en": "Lamb",
+   "ar": "لحم",
+   "icon": "🐑",
+   "items": [
+    {
+     "id": "lamb0",
+     "en": "Lamb Mandi",
+     "ar": "لحم مندي",
+     "opts": [
+      [
+       "Regular",
+       55
+      ]
+     ],
+     "photo": "lamb-mandi",
+     "emoji": null,
+     "desc": "Classic lamb mandi on smoked rice",
+     "tag": "Popular"
+    },
+    {
+     "id": "lamb1",
+     "en": "Lamb Madbhi",
+     "ar": "لحم مظبي",
+     "opts": [
+      [
+       "Regular",
+       57
+      ]
+     ],
+     "photo": "lamb-madbhi",
+     "emoji": null,
+     "desc": "Stone-grilled lamb with rice",
+     "tag": ""
+    },
+    {
+     "id": "lamb2",
+     "en": "Lamb Madfoon",
+     "ar": "لحم مدفون",
+     "opts": [
+      [
+       "Regular",
+       56
+      ]
+     ],
+     "photo": "lamb-madfoon",
+     "emoji": null,
+     "desc": "Slow-buried lamb, falling off the bone",
+     "tag": ""
+    },
+    {
+     "id": "lamb3",
+     "en": "Lamb Haneeth Shoulder",
+     "ar": "حنيذ كتف لحم",
+     "opts": [
+      [
+       "Regular",
+       74
+      ]
+     ],
+     "photo": "lamb-shoulder",
+     "emoji": null,
+     "desc": "Whole roasted lamb shoulder",
+     "tag": ""
+    },
+    {
+     "id": "lamb4",
+     "en": "Lamb Haneeth Ribs",
+     "ar": "حنيذ ضلوع لحم",
+     "opts": [
+      [
+       "Regular",
+       74
+      ]
+     ],
+     "photo": "lamb-ribs",
+     "emoji": null,
+     "desc": "Roasted lamb ribs haneeth style",
+     "tag": ""
+    },
+    {
+     "id": "lamb5",
+     "en": "Lamb Shank",
+     "ar": "لحم وصلة",
+     "opts": [
+      [
+       "Regular",
+       35
+      ]
+     ],
+     "photo": "lamb-shank",
+     "emoji": null,
+     "desc": "Braised lamb shank with rice",
+     "tag": ""
+    }
+   ]
+  },
+  {
+   "id": "goat",
+   "en": "Whole Goat",
+   "ar": "ذبائح",
+   "icon": "🐐",
+   "items": [
+    {
+     "id": "goat0",
+     "en": "Half Goat Mandi",
+     "ar": "نصف تيس مندي",
+     "opts": [
+      [
+       "Regular",
+       429
+      ]
+     ],
+     "photo": "goat",
+     "emoji": null,
+     "desc": "Feast for a group · order ahead",
+     "tag": "Order ahead"
+    },
+    {
+     "id": "goat1",
+     "en": "Half Goat Madbhi",
+     "ar": "نصف تيس مظبي",
+     "opts": [
+      [
+       "Regular",
+       449
+      ]
+     ],
+     "photo": "goat",
+     "emoji": null,
+     "desc": "Feast for a group · order ahead",
+     "tag": "Order ahead"
+    },
+    {
+     "id": "goat2",
+     "en": "Half Goat Madfoon",
+     "ar": "نصف تيس مدفون",
+     "opts": [
+      [
+       "Regular",
+       479
+      ]
+     ],
+     "photo": "goat",
+     "emoji": null,
+     "desc": "Feast for a group · order ahead",
+     "tag": "Order ahead"
+    },
+    {
+     "id": "goat3",
+     "en": "Full Goat Mandi",
+     "ar": "تيس كامل مندي",
+     "opts": [
+      [
+       "Regular",
+       799
+      ]
+     ],
+     "photo": "goat",
+     "emoji": null,
+     "desc": "Whole goat for big gatherings",
+     "tag": "Order ahead"
+    },
+    {
+     "id": "goat4",
+     "en": "Full Goat Madbhi",
+     "ar": "تيس كامل مظبي",
+     "opts": [
+      [
+       "Regular",
+       849
+      ]
+     ],
+     "photo": "goat",
+     "emoji": null,
+     "desc": "Whole goat for big gatherings",
+     "tag": "Order ahead"
+    },
+    {
+     "id": "goat5",
+     "en": "Full Goat Madfoon",
+     "ar": "تيس كامل مدفون",
+     "opts": [
+      [
+       "Regular",
+       899
+      ]
+     ],
+     "photo": "goat",
+     "emoji": null,
+     "desc": "Whole goat for big gatherings",
+     "tag": "Order ahead"
+    }
+   ]
+  },
+  {
+   "id": "beef",
+   "en": "Beef",
+   "ar": "لحم بقر",
+   "icon": "🐄",
+   "items": [
+    {
+     "id": "goat6",
+     "en": "Beef Mandi",
+     "ar": "مندي لحم البقر",
+     "opts": [
+      [
+       "Regular",
+       29
+      ]
+     ],
+     "photo": "beef-mandi",
+     "emoji": null,
+     "desc": "Beef special on mandi rice",
+     "tag": ""
+    },
+    {
+     "id": "goat7",
+     "en": "Beef Haneeth",
+     "ar": "لحم البقر حنيذ",
+     "opts": [
+      [
+       "Regular",
+       33
+      ]
+     ],
+     "photo": "beef-haneeth",
+     "emoji": null,
+     "desc": "Beef special, haneeth style",
+     "tag": ""
+    },
+    {
+     "id": "goat8",
+     "en": "Beef Madfoon",
+     "ar": "مدفون لحم البقر",
+     "opts": [
+      [
+       "Regular",
+       31
+      ]
+     ],
+     "photo": "lamb-madfoon",
+     "emoji": null,
+     "desc": "Beef special, madfoon style",
+     "tag": ""
     }
    ]
   },
   {
    "id": "seafood",
-   "en": "Fish & Arayes",
-   "ar": "سمك وعرايس",
+   "en": "Fish",
+   "ar": "سمك",
    "icon": "🐟",
    "items": [
     {
+     "id": "seafood0",
      "en": "Sheri Grilled",
      "ar": "شيري مشوي",
      "opts": [
@@ -374,9 +455,12 @@
       ]
      ],
      "photo": "sheri",
-     "desc": "Whole grilled sheri fish"
+     "emoji": null,
+     "desc": "Whole grilled sheri fish",
+     "tag": ""
     },
     {
+     "id": "seafood1",
      "en": "Sea Bream Grilled",
      "ar": "سمك سيبريم مشوي",
      "opts": [
@@ -386,9 +470,149 @@
       ]
      ],
      "photo": "sea-bream",
-     "desc": "Whole grilled sea bream"
+     "emoji": null,
+     "desc": "Whole grilled sea bream",
+     "tag": ""
+    }
+   ]
+  },
+  {
+   "id": "grills",
+   "en": "Mix Grills",
+   "ar": "مشاوي مشكلة",
+   "icon": "🔥",
+   "items": [
+    {
+     "id": "grills0",
+     "en": "Meat Tikka",
+     "ar": "لحم تكا",
+     "opts": [
+      [
+       "Plate",
+       29
+      ],
+      [
+       "1 KG",
+       79
+      ]
+     ],
+     "photo": "meat-tikka",
+     "emoji": null,
+     "desc": "Charcoal-grilled marinated meat cubes",
+     "tag": ""
     },
     {
+     "id": "grills1",
+     "en": "Meat Kabab",
+     "ar": "كباب لحم",
+     "opts": [
+      [
+       "Plate",
+       29
+      ],
+      [
+       "1 KG",
+       79
+      ]
+     ],
+     "photo": "meat-kabab",
+     "emoji": null,
+     "desc": "Minced meat kabab off the grill",
+     "tag": ""
+    },
+    {
+     "id": "grills2",
+     "en": "Shish Tawouk",
+     "ar": "شيش طاووق",
+     "opts": [
+      [
+       "Plate",
+       27
+      ],
+      [
+       "1 KG",
+       79
+      ]
+     ],
+     "photo": "sheesh-tawook",
+     "emoji": null,
+     "desc": "Garlic-marinated chicken skewers",
+     "tag": "Popular"
+    },
+    {
+     "id": "grills3",
+     "en": "Chicken Kabab",
+     "ar": "دجاج كباب",
+     "opts": [
+      [
+       "Plate",
+       26
+      ],
+      [
+       "1 KG",
+       79
+      ]
+     ],
+     "photo": "chicken-kabab",
+     "emoji": null,
+     "desc": "Spiced minced chicken kabab",
+     "tag": ""
+    },
+    {
+     "id": "grills4",
+     "en": "Chicken Yoghurt Tikka",
+     "ar": "تكا بالروب",
+     "opts": [
+      [
+       "Plate",
+       28
+      ],
+      [
+       "1 KG",
+       79
+      ]
+     ],
+     "photo": "yoghurt-tikka",
+     "emoji": null,
+     "desc": "Chicken tikka in yoghurt marinade",
+     "tag": ""
+    },
+    {
+     "id": "grills5",
+     "en": "Al Muhajir SP Mix Grill",
+     "ar": "مشاوي مشكلة خاصة بالمهاجر",
+     "opts": [
+      [
+       "Regular",
+       39
+      ]
+     ],
+     "photo": "sp-mix-grill",
+     "emoji": null,
+     "desc": "House special mixed grill plate",
+     "tag": "Chef's pick"
+    },
+    {
+     "id": "grills6",
+     "en": "Mix Grill",
+     "ar": "ميكس جريل",
+     "opts": [
+      [
+       "1 KG",
+       89
+      ],
+      [
+       "2 KG",
+       149
+      ]
+     ],
+     "photo": "mix-grill",
+     "emoji": null,
+     "desc": "Big sharing platter of all our grills",
+     "tag": "Family"
+    },
+    {
+     "id": "seafood2",
      "en": "Arayes",
      "ar": "عرايس",
      "opts": [
@@ -402,17 +626,20 @@
       ]
      ],
      "photo": "arayes",
-     "desc": "Lebanese stuffed & grilled bread"
+     "emoji": null,
+     "desc": "Lebanese stuffed & grilled bread",
+     "tag": ""
     }
    ]
   },
   {
    "id": "shawarma",
-   "en": "Shawarma",
-   "ar": "شاورما",
+   "en": "Shawarma & Sandwiches",
+   "ar": "شاورما وساندويتشات",
    "icon": "🌯",
    "items": [
     {
+     "id": "shawarma0",
      "en": "Shawarma Sandwich",
      "ar": "ساندوتش شاورما",
      "opts": [
@@ -421,9 +648,13 @@
        6
       ]
      ],
-     "photo": "shawarma"
+     "photo": "shawarma",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "shawarma1",
      "en": "Shawarma Arabic",
      "ar": "شاورما عربية",
      "opts": [
@@ -432,9 +663,13 @@
        12
       ]
      ],
-     "photo": "shawarma"
+     "photo": "shawarma",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "shawarma2",
      "en": "Shawarma Platter",
      "ar": "طبق شاورما",
      "opts": [
@@ -443,139 +678,21 @@
        20
       ]
      ],
-     "photo": "shawarma"
-    }
-   ]
-  },
-  {
-   "id": "goat",
-   "en": "Whole Goat & Beef",
-   "ar": "ذبائح ولحم بقري",
-   "icon": "🎉",
-   "items": [
-    {
-     "en": "Half Goat Mandi",
-     "ar": "نصف تيس مندي",
-     "opts": [
-      [
-       "Regular",
-       429
-      ]
-     ],
-     "photo": "goat",
-     "desc": "Feast for a group · order ahead",
-     "tag": "Order ahead"
-    },
-    {
-     "en": "Half Goat Madbhi",
-     "ar": "نصف تيس مظبي",
-     "opts": [
-      [
-       "Regular",
-       449
-      ]
-     ],
-     "photo": "goat",
-     "desc": "Feast for a group · order ahead",
-     "tag": "Order ahead"
-    },
-    {
-     "en": "Half Goat Madfoon",
-     "ar": "نصف تيس مدفون",
-     "opts": [
-      [
-       "Regular",
-       479
-      ]
-     ],
-     "photo": "goat",
-     "desc": "Feast for a group · order ahead",
-     "tag": "Order ahead"
-    },
-    {
-     "en": "Full Goat Mandi",
-     "ar": "تيس كامل مندي",
-     "opts": [
-      [
-       "Regular",
-       799
-      ]
-     ],
-     "photo": "goat",
-     "desc": "Whole goat for big gatherings",
-     "tag": "Order ahead"
-    },
-    {
-     "en": "Full Goat Madbhi",
-     "ar": "تيس كامل مظبي",
-     "opts": [
-      [
-       "Regular",
-       849
-      ]
-     ],
-     "photo": "goat",
-     "desc": "Whole goat for big gatherings",
-     "tag": "Order ahead"
-    },
-    {
-     "en": "Full Goat Madfoon",
-     "ar": "تيس كامل مدفون",
-     "opts": [
-      [
-       "Regular",
-       899
-      ]
-     ],
-     "photo": "goat",
-     "desc": "Whole goat for big gatherings",
-     "tag": "Order ahead"
-    },
-    {
-     "en": "Beef Mandi",
-     "ar": "مندي لحم البقر",
-     "opts": [
-      [
-       "Regular",
-       29
-      ]
-     ],
-     "photo": "beef-mandi",
-     "desc": "Beef special on mandi rice"
-    },
-    {
-     "en": "Beef Haneeth",
-     "ar": "لحم البقر حنيذ",
-     "opts": [
-      [
-       "Regular",
-       33
-      ]
-     ],
-     "photo": "beef-haneeth",
-     "desc": "Beef special, haneeth style"
-    },
-    {
-     "en": "Beef Madfoon",
-     "ar": "مدفون لحم البقر",
-     "opts": [
-      [
-       "Regular",
-       31
-      ]
-     ],
-     "photo": "lamb-madfoon",
-     "desc": "Beef special, madfoon style"
+     "photo": "shawarma",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     }
    ]
   },
   {
    "id": "salads",
-   "en": "Salads & Sides",
-   "ar": "سلطات ومقبلات",
+   "en": "Special Salads",
+   "ar": "سلطات خاصة",
    "icon": "🥗",
    "items": [
     {
+     "id": "salads0",
      "en": "Fattoush Salad",
      "ar": "سلطة فتوش",
      "opts": [
@@ -584,9 +701,13 @@
        12
       ]
      ],
-     "photo": "fatush"
+     "photo": "fatush",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads1",
      "en": "Arabic Salad",
      "ar": "سلطة عربية",
      "opts": [
@@ -595,9 +716,13 @@
        10
       ]
      ],
-     "photo": "arabic-salad"
+     "photo": "arabic-salad",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads2",
      "en": "Arugula",
      "ar": "جرجير",
      "opts": [
@@ -606,9 +731,13 @@
        10
       ]
      ],
-     "photo": "roket-salad"
+     "photo": "roket-salad",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads3",
      "en": "Yoghurt with Cucumber Salad",
      "ar": "سلطة الزبادي مع الخيار",
      "opts": [
@@ -617,9 +746,21 @@
        11
       ]
      ],
-     "photo": "yoghurt-salad"
-    },
+     "photo": "yoghurt-salad",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
+    }
+   ]
+  },
+  {
+   "id": "addons",
+   "en": "Add Ons",
+   "ar": "إضافات",
+   "icon": "➕",
+   "items": [
     {
+     "id": "salads4",
      "en": "Hummus",
      "ar": "الحمص",
      "opts": [
@@ -632,9 +773,13 @@
        10
       ]
      ],
-     "photo": "hummus"
+     "photo": "hummus",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads5",
      "en": "Mutabbal",
      "ar": "متبل",
      "opts": [
@@ -647,9 +792,13 @@
        10
       ]
      ],
-     "photo": "mutabbal"
+     "photo": "mutabbal",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads6",
      "en": "Tahina",
      "ar": "طحينة",
      "opts": [
@@ -662,9 +811,13 @@
        10
       ]
      ],
-     "photo": "tahina"
+     "photo": "tahina",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads7",
      "en": "Garlic Paste",
      "ar": "معجون الثوم",
      "opts": [
@@ -677,9 +830,13 @@
        10
       ]
      ],
-     "emoji": "🧄"
+     "photo": null,
+     "emoji": "🧄",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads8",
      "en": "French Fries",
      "ar": "بطاطس مقلية",
      "opts": [
@@ -692,9 +849,13 @@
        10
       ]
      ],
-     "photo": "fries"
+     "photo": "fries",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads9",
      "en": "Mandi Rice",
      "ar": "أرز مندي",
      "opts": [
@@ -707,9 +868,13 @@
        10
       ]
      ],
-     "photo": "mandi-rice"
+     "photo": "mandi-rice",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads10",
      "en": "Soup",
      "ar": "شوربة",
      "opts": [
@@ -718,9 +883,13 @@
        3
       ]
      ],
-     "photo": "soup"
+     "photo": "soup",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads11",
      "en": "Yoghurt",
      "ar": "زبادي",
      "opts": [
@@ -729,9 +898,13 @@
        3
       ]
      ],
-     "emoji": "🥛"
+     "photo": null,
+     "emoji": "🥛",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads12",
      "en": "Mixed Pickles",
      "ar": "مخلل مشكل",
      "opts": [
@@ -740,9 +913,13 @@
        3
       ]
      ],
-     "photo": "pickles"
+     "photo": "pickles",
+     "emoji": null,
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "salads13",
      "en": "Tomato Sauce",
      "ar": "صلصة طماطم",
      "opts": [
@@ -751,7 +928,10 @@
        3
       ]
      ],
-     "emoji": "🍅"
+     "photo": null,
+     "emoji": "🍅",
+     "desc": "",
+     "tag": ""
     }
    ]
   },
@@ -762,6 +942,7 @@
    "icon": "🍯",
    "items": [
     {
+     "id": "dessert0",
      "en": "Kunafa Cheese",
      "ar": "كنافة بالجبنة",
      "opts": [
@@ -771,9 +952,12 @@
       ]
      ],
      "photo": "kunafa-cheese",
-     "desc": "Warm, stretchy cheese kunafa"
+     "emoji": null,
+     "desc": "Warm, stretchy cheese kunafa",
+     "tag": ""
     },
     {
+     "id": "dessert1",
      "en": "Kunafa Cream",
      "ar": "كنافة الكريمية",
      "opts": [
@@ -783,9 +967,12 @@
       ]
      ],
      "photo": "kunafa-cream",
-     "desc": "Silky cream-filled kunafa"
+     "emoji": null,
+     "desc": "Silky cream-filled kunafa",
+     "tag": ""
     },
     {
+     "id": "dessert2",
      "en": "Kunafa Pistachio",
      "ar": "كنافة بالفستق",
      "opts": [
@@ -795,6 +982,7 @@
       ]
      ],
      "photo": "kunafa-pistachio",
+     "emoji": null,
      "desc": "Topped with crushed pistachio",
      "tag": "Must try"
     }
@@ -802,11 +990,12 @@
   },
   {
    "id": "juices",
-   "en": "Fresh Juices",
-   "ar": "عصائر طازجة",
+   "en": "Juices",
+   "ar": "عصائر",
    "icon": "🥤",
    "items": [
     {
+     "id": "juices0",
      "en": "Lemon Juice",
      "ar": "عصير ليمون",
      "opts": [
@@ -815,9 +1004,13 @@
        10
       ]
      ],
-     "emoji": "🍋"
+     "photo": null,
+     "emoji": "🍋",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "juices1",
      "en": "Lemon Mint",
      "ar": "ليمون نعناع",
      "opts": [
@@ -826,9 +1019,13 @@
        10
       ]
      ],
-     "emoji": "🌿"
+     "photo": null,
+     "emoji": "🌿",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "juices2",
      "en": "Apple Juice",
      "ar": "عصير تفاح",
      "opts": [
@@ -837,9 +1034,13 @@
        10
       ]
      ],
-     "emoji": "🍎"
+     "photo": null,
+     "emoji": "🍎",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "juices3",
      "en": "Mint Mojito",
      "ar": "موهيتو بالنعناع",
      "opts": [
@@ -848,9 +1049,13 @@
        10
       ]
      ],
-     "emoji": "🍃"
+     "photo": null,
+     "emoji": "🍃",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "juices4",
      "en": "Pineapple",
      "ar": "اناناس",
      "opts": [
@@ -859,9 +1064,13 @@
        10
       ]
      ],
-     "emoji": "🍍"
+     "photo": null,
+     "emoji": "🍍",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "juices5",
      "en": "Avocado",
      "ar": "افوكادو",
      "opts": [
@@ -870,9 +1079,13 @@
        12
       ]
      ],
-     "emoji": "🥑"
+     "photo": null,
+     "emoji": "🥑",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "juices6",
      "en": "Banana",
      "ar": "موز",
      "opts": [
@@ -881,9 +1094,13 @@
        10
       ]
      ],
-     "emoji": "🍌"
+     "photo": null,
+     "emoji": "🍌",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "juices7",
      "en": "Mango",
      "ar": "مانجو",
      "opts": [
@@ -892,9 +1109,13 @@
        10
       ]
      ],
-     "emoji": "🥭"
+     "photo": null,
+     "emoji": "🥭",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "juices8",
      "en": "Carrot Juice",
      "ar": "عصير الجزر",
      "opts": [
@@ -903,9 +1124,13 @@
        10
       ]
      ],
-     "emoji": "🥕"
+     "photo": null,
+     "emoji": "🥕",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "juices9",
      "en": "Watermelon",
      "ar": "بطيخ",
      "opts": [
@@ -914,9 +1139,13 @@
        10
       ]
      ],
-     "emoji": "🍉"
+     "photo": null,
+     "emoji": "🍉",
+     "desc": "",
+     "tag": ""
     },
     {
+     "id": "juices10",
      "en": "Orange",
      "ar": "برتقال",
      "opts": [
@@ -925,9 +1154,36 @@
        10
       ]
      ],
-     "emoji": "🍊"
+     "photo": null,
+     "emoji": "🍊",
+     "desc": "",
+     "tag": ""
     }
    ]
   }
- ]
+ ],
+ "migration": {
+  "version": 2,
+  "move": {
+   "grills7": "mandi",
+   "grills8": "mandi",
+   "grills9": "mandi",
+   "grills10": "mandi",
+   "seafood2": "grills",
+   "goat6": "beef",
+   "goat7": "beef",
+   "goat8": "beef",
+   "salads4": "addons",
+   "salads5": "addons",
+   "salads6": "addons",
+   "salads7": "addons",
+   "salads8": "addons",
+   "salads9": "addons",
+   "salads10": "addons",
+   "salads11": "addons",
+   "salads12": "addons",
+   "salads13": "addons"
+  },
+  "prices": {}
+ }
 }
