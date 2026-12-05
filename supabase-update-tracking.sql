@@ -48,10 +48,10 @@ begin
     return jsonb_build_object(
       'no', d->'no', 'status', d->>'status', 'type', d->>'type', 'table', d->'table',
       'items', coalesce((select jsonb_agg(jsonb_build_object('n', i->>'name', 'o', i->>'opt', 'q', i->'qty'))
-                           from jsonb_array_elements(its) i where coalesce(i->>'void', 'false') <> 'true'), '[]'::jsonb),
+                           from jsonb_array_elements(its) i where coalesce(i->>'void', 'false') = 'false'), '[]'::jsonb),
       'total', greatest(0, coalesce((select sum((i->>'price')::numeric * (i->>'qty')::numeric)
                            from jsonb_array_elements(its) i
-                          where coalesce(i->>'void', 'false') <> 'true'
+                          where coalesce(i->>'void', 'false') = 'false'
                             and i->>'price' ~ '^-?[0-9.]+$' and i->>'qty' ~ '^-?[0-9.]+$'), 0)
                         - case when d->>'disc' ~ '^[0-9.]+$' then (d->>'disc')::numeric else 0 end),
       'created', d->'created', 'accepted', d->'accepted', 'readyAt', d->'readyAt', 'outAt', d->'outAt',

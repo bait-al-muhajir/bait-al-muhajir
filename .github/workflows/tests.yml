@@ -1,0 +1,46 @@
+# Runs every automatic POS test on each push. It never touches the live site or the live database:
+# the database tests use a fresh Postgres inside GitHub, built from this repo's supabase-setup.sql.
+name: POS tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tester
+          POSTGRES_PASSWORD: tester
+          POSTGRES_DB: pos_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    defaults:
+      run:
+        working-directory: tests
+    env:
+      POS_REPO: ..
+      POS_DOMAIN: muhajir.staff
+      POS_DB: pos_test
+      PGHOST: localhost
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci
+      - name: Unit, database and stress tests
+        run: npx vitest run unit integration stress --reporter=default --reporter=json --outputFile.json=results/vitest.json
+      - name: Browser tests (desktop and tablet)
+        if: always()
+        run: npx playwright test
+      - name: Summary and coverage
+        if: always()
+        run: node coverage-summary.mjs

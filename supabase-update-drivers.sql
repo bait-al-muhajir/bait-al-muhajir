@@ -29,7 +29,7 @@ create or replace function public.order_total(d jsonb) returns numeric
 language sql immutable set search_path = public as $$
   select greatest(0, coalesce((select sum((i->>'price')::numeric * (i->>'qty')::numeric)
                                  from jsonb_array_elements(case when jsonb_typeof(d->'items') = 'array' then d->'items' else '[]'::jsonb end) i
-                                where jsonb_typeof(i) = 'object' and coalesce(i->>'void', 'false') <> 'true'
+                                where jsonb_typeof(i) = 'object' and coalesce(i->>'void', 'false') = 'false'
                                   and i->>'price' ~ '^-?[0-9.]+$' and i->>'qty' ~ '^-?[0-9.]+$'), 0)
               - case when d->>'disc' ~ '^[0-9.]+$' then (d->>'disc')::numeric else 0 end)
 $$;
@@ -56,7 +56,7 @@ begin
       'eta', p.data->'eta', 'outAt', p.data->'outAt', 'trip', p.data->'trip',
       'items', coalesce((select jsonb_agg(jsonb_build_object('n', i->>'name', 'o', i->>'opt', 'q', i->'qty'))
                            from jsonb_array_elements(case when jsonb_typeof(p.data->'items') = 'array' then p.data->'items' else '[]'::jsonb end) i
-                          where jsonb_typeof(i) = 'object' and coalesce(i->>'void', 'false') <> 'true'), '[]'::jsonb),
+                          where jsonb_typeof(i) = 'object' and coalesce(i->>'void', 'false') = 'false'), '[]'::jsonb),
       'pri', case p.data->>'status' when 'out' then 0 when 'ready' then 1 else 2 end,
       'sort', coalesce((p.data->>'outAt')::bigint, (p.data->>'created')::bigint, 0)) j
     from public.pos_docs p
