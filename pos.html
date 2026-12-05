@@ -1304,6 +1304,7 @@ function orderModal(id) {
   if (o.type === "table" && ["open", "ready"].includes(o.status)) b("moveTable", "↔ Move table");
   if (o.status === "out" || o.status === "ready") b("backStep", "↩ Go back one step");
   if (["open", "ready", "out"].includes(o.status)) b("reprintKitchen", "🖨️ Reprint kitchen");
+  if (o.type !== "table" && ["open", "ready", "out"].includes(o.status) && !isWaiter()) b("reprintBill", o.type === "delivery" ? "🧾 Print delivery bill" : "🧾 Print bill");
   if (o.status === "done") b("reprintReceipt", "🖨️ Reprint receipt");
   if (o.status === "done" && vatOn() && !isWaiter()) b("fullInvoice", "🧾 Full tax invoice (company)");
   if (["sched", "open", "ready", "out"].includes(o.status)) b("cancelOrder", "✕ Cancel order", "o");
@@ -2427,6 +2428,7 @@ Thank you!`, "Ask customer for location", "Customer");
   prepayUndo: d => { const o = byId(d.id); if (!o || !o.prepaid) return; ask("Mark #" + o.no + " as NOT paid? The driver will collect " + aed(total(o)) + " cash. Give back the money if the customer paid at the counter.", "Not paid", () => { log("Delivery payment removed", "#" + o.no + " · was " + o.prepaid.pay + " " + aed(o.prepaid.amt)); delete o.prepaid; save(); closeModal(); render(); toast("#" + o.no + " is cash on delivery again"); if (o.driver && ["open", "ready", "out"].includes(o.status)) setTimeout(() => ACT.resendDriver({id: o.id}), 300); }, true); },
   oldClear: () => ask("Remove all old POS sales from Reports? Orders from this POS are not touched.", "Remove", () => { const n = Object.keys(oldSales()).length; S.settings.oldSales = {}; log("Old POS sales removed", n + " days"); save(); render(); toast("Old POS sales removed"); }, true),
   reprintReceipt: d => receipt(byId(d.id)),
+  reprintBill: d => { const o = byId(d.id); if (!o) return; if (o.type === "delivery") receipt(o, false, true); else receipt(o, !o.portal); },
   fullInvoice: d => { const o = byId(d.id), v = o.inv || {}; modal(`<div class="mh"><h3>🧾 Full tax invoice · #${o.no}</h3><button class="x" data-a="close">✕</button></div><p class="small muted" style="margin-top:0">For a company that needs to claim back VAT. The invoice shows their details and the VAT for every dish.</p>
     <label>Company name</label><input id="fiName" value="${esc(v.name || "")}" maxlength="120"><label>Company address</label><input id="fiAddr" value="${esc(v.addr || "")}" maxlength="200"><label>Company TRN (15 digits, if they have one)</label><input id="fiTrn" inputmode="numeric" maxlength="15" value="${esc(v.trn || "")}" placeholder="100xxxxxxxxxxx3">
     <div id="fiErr" class="small" style="color:var(--bad);min-height:18px"></div><div class="acts"><button class="btn o" data-a="close">Cancel</button><button class="btn p" id="fiOk">🖨️ Print invoice</button></div>`);
